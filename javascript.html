@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bible Complète JavaScript</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header { text-align: center; border-bottom: 4px solid #f7df1e; padding-bottom: 30px; margin-bottom: 40px; }
+        .header h1 { font-size: 48px; color: #282c34; margin-bottom: 10px; }
+        .header .subtitle { font-size: 20px; color: #666; }
+        .nav { display: flex; justify-content: center; gap: 16px; margin-top: 12px; }
+        .nav a { color: #b59600; text-decoration: none; font-weight: 600; }
+        .nav a:hover { text-decoration: underline; }
+        .toc { background: #f9f9f9; padding: 30px; margin-bottom: 40px; border-left: 4px solid #f7df1e; }
+        .toc h2 { margin-bottom: 20px; color: #282c34; }
+        .toc ul { list-style: none; }
+        .toc li { padding: 8px 0; }
+        .toc a { color: #b59600; text-decoration: none; font-size: 18px; }
+        .toc a:hover { text-decoration: underline; }
+        .section { margin-bottom: 50px; page-break-inside: avoid; }
+        .section h2 { font-size: 36px; color: #282c34; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #f7df1e; }
+        .section h3 { font-size: 24px; color: #b59600; margin: 25px 0 15px; }
+        .section h4 { font-size: 20px; color: #555; margin: 20px 0 10px; }
+        .definition { background: #fff9db; padding: 20px; border-left: 4px solid #f7df1e; margin: 20px 0; }
+        .note { background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 20px 0; }
+        .warning { background: #f8d7da; padding: 15px; border-left: 4px solid #dc3545; margin: 20px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 20px 0; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+        .code-block .keyword { color: #c586c0; }
+        .code-block .string { color: #ce9178; }
+        .code-block .number { color: #b5cea8; }
+        .code-block .function { color: #4fc1ff; }
+        .code-block .comment { color: #6a9955; font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th { background: #f7df1e; color: #000; padding: 12px; text-align: left; }
+        table td { padding: 12px; border: 1px solid #ddd; }
+        table tr:nth-child(even) { background: #f9f9f9; }
+        .example { margin: 30px 0; border: 2px solid #f7df1e; border-radius: 8px; overflow: hidden; }
+        .example-header { background: #f7df1e; color: #000; padding: 15px; font-weight: bold; }
+        .example-content { padding: 20px; }
+        @media print { body { background: #fff; padding: 0; } .container { box-shadow: none; padding: 20px; } .section { page-break-inside: avoid; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🟨 Bible JavaScript</h1>
+            <p class="subtitle">Guide Complet et Référence Ultime</p>
+            <p style="margin-top: 10px; color: #999;">Version 2024 - ES2023+ (Navigateur & Node.js)</p>
+            <div class="nav">
+                <a href="javascript.html">JavaScript</a>
+                <a href="react_native.html">React Native</a>
+            </div>
+        </div>
+
+        <div class="toc">
+            <h2>📑 Table des Matières</h2>
+            <ul>
+                <li><a href="#intro">1. Introduction à JavaScript</a></li>
+                <li><a href="#syntax">2. Syntaxe, Types et Opérateurs</a></li>
+                <li><a href="#variables">3. Variables et Portée</a></li>
+                <li><a href="#functions">4. Fonctions & Closures</a></li>
+                <li><a href="#objects">5. Objets, Tableaux, Map/Set</a></li>
+                <li><a href="#modules">6. Modules (import/export)</a></li>
+                <li><a href="#async">7. Asynchronisme (Event Loop, Promises, async/await)</a></li>
+                <li><a href="#dom">8. DOM & Événements (Navigateur)</a></li>
+                <li><a href="#node">9. Node.js (FS, HTTP, npm)</a></li>
+                <li><a href="#testing">10. Tests & Qualité</a></li>
+                <li><a href="#performance">11. Performance & Mémoire</a></li>
+                <li><a href="#security">12. Sécurité</a></li>
+                <li><a href="#patterns">13. Bonnes Pratiques & Patterns</a></li>
+                <li><a href="#typescript">14. TypeScript</a></li>
+                <li><a href="#regex">15. Regex & Manipulation de texte</a></li>
+                <li><a href="#dates-intl">16. Dates, Temps & Intl</a></li>
+                <li><a href="#errors">17. Gestion d'erreurs</a></li>
+                <li><a href="#json-storage">18. JSON & Storage</a></li>
+                <li><a href="#web-apis">19. Web APIs avancées</a></li>
+                <li><a href="#dom-advanced">20. DOM avancé</a></li>
+                <li><a href="#workers-pwa">21. Workers & PWA</a></li>
+                <li><a href="#node-advanced">22. Node.js avancé</a></li>
+                <li><a href="#tools-tests">23. Outils & Tests (détails)</a></li>
+                <li><a href="#perf-advanced">24. Performance avancée</a></li>
+                <li><a href="#security-advanced">25. Sécurité avancée</a></li>
+                <li><a href="#patterns-architecture">26. Patterns & Architecture</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="intro">
+            <h2>1. Introduction à JavaScript</h2>
+            <div class="definition">
+                <strong>JavaScript</strong> est un langage de programmation interprété, orienté prototype, au cœur du web. Il s'exécute dans le navigateur et côté serveur via <strong>Node.js</strong>.
+            </div>
+            <h3>Hello World</h3>
+            <div class="code-block">
+<span class="comment">// Navigateur</span>
+<span class="function">console</span>.log(<span class="string">'Hello JavaScript!'</span>);
+
+<span class="comment">// Node.js</span>
+<span class="keyword">import</span> os <span class="keyword">from</span> <span class="string">'node:os'</span>;
+<span class="function">console</span>.log(<span class="string">`Node ${process.version} on ${os.platform()}`</span>);
+            </div>
+        </div>
+
+        <div class="section" id="syntax">
+            <h2>2. Syntaxe, Types et Opérateurs</h2>
+            <h3>Types primitifs</h3>
+            <table>
+                <thead><tr><th>Type</th><th>Exemple</th><th>Notes</th></tr></thead>
+                <tbody>
+                    <tr><td>string</td><td><code>'abc', "abc", `abc`</code></td><td>Templates avec backticks</td></tr>
+                    <tr><td>number</td><td><code>42, 3.14, NaN, Infinity</code></td><td>Nombre flottant IEEE</td></tr>
+                    <tr><td>bigint</td><td><code>123n</code></td><td>Entiers arbitraires</td></tr>
+                    <tr><td>boolean</td><td><code>true, false</code></td><td></td></tr>
+                    <tr><td>null</td><td><code>null</code></td><td>valeur intentionnellement vide</td></tr>
+                    <tr><td>undefined</td><td><code>undefined</code></td><td>valeur non définie</td></tr>
+                    <tr><td>symbol</td><td><code>Symbol('id')</code></td><td>Clés uniques</td></tr>
+                </tbody>
+            </table>
+            <h3>Conversions & égalité</h3>
+            <div class="code-block">
+<span class="comment">// == (coercition) vs === (strict)</span>
+<span class="function">console</span>.log(<span class="number">0</span> == <span class="string">''</span>, <span class="number">0</span> === <span class="string">''</span>);
+<span class="function">console</span>.log(<span class="string">'5'</span> == <span class="number">5</span>, <span class="string">'5'</span> === <span class="number">5</span>);
+            </div>
+            <h3>Opérateurs utiles</h3>
+            <div class="code-block">
+<span class="comment">// Nullish coalescing</span>
+<span class="keyword">const</span> name = user.name ?? <span class="string">'Anonyme'</span>;
+<span class="comment">// Optional chaining</span>
+<span class="keyword">const</span> city = user.address?.city ?? <span class="string">'N/A'</span>;
+<span class="comment">// Destructuring</span>
+<span class="keyword">const</span> {id, email} = user;
+<span class="keyword">const</span> [first, ...rest] = arr;
+            </div>
+        </div>
+
+        <div class="section" id="variables">
+            <h2>3. Variables et Portée</h2>
+            <div class="definition">
+                <strong>var</strong> (fonction), <strong>let</strong> (bloc), <strong>const</strong> (bloc, immuable par réaffectation).
+            </div>
+            <div class="code-block">
+<span class="keyword">function</span> scope() {
+  <span class="keyword">var</span> a = <span class="number">1</span>; <span class="comment">// fonction</span>
+  <span class="keyword">let</span> b = <span class="number">2</span>; <span class="comment">// bloc</span>
+  <span class="keyword">const</span> c = <span class="number">3</span>;
+  {
+    <span class="keyword">let</span> b = <span class="number">20</span>; <span class="comment">// ombrage</span>
+    <span class="function">console</span>.log(b); <span class="comment">// 20</span>
+  }
+  <span class="function">console</span>.log(a, b, c); <span class="comment">// 1 2 3</span>
+}
+            </div>
+            <div class="note">
+                <strong>💡 Astuce :</strong>
+                Préférez <strong>const</strong> par défaut, puis <strong>let</strong> si réassignation nécessaire.
+            </div>
+        </div>
+
+        <div class="section" id="functions">
+            <h2>4. Fonctions & Closures</h2>
+            <h3>Déclarations</h3>
+            <div class="code-block">
+<span class="keyword">function</span> add(a, b) { <span class="keyword">return</span> a + b; }
+<span class="keyword">const</span> mul = (a, b) => a * b; <span class="comment">// fonction fléchée</span>
+            </div>
+            <h3>Closures</h3>
+            <div class="code-block">
+<span class="keyword">function</span> makeCounter() {
+  <span class="keyword">let</span> x = <span class="number">0</span>;
+  <span class="keyword">return</span> () => ++x;
+}
+<span class="keyword">const</span> next = makeCounter();
+<span class="function">console</span>.log(next(), next()); <span class="comment">// 1 2</span>
+            </div>
+            <h3>this, call/apply/bind</h3>
+            <div class="code-block">
+<span class="keyword">const</span> obj = { x: <span class="number">10</span>, getX() { <span class="keyword">return</span> <span class="keyword">this</span>.x; } };
+<span class="keyword">const</span> unbound = obj.getX;
+<span class="keyword">const</span> bound = unbound.bind(obj);
+<span class="function">console</span>.log(bound()); <span class="comment">// 10</span>
+            </div>
+        </div>
+
+        <div class="section" id="objects">
+            <h2>5. Objets, Tableaux, Map/Set</h2>
+            <h3>Objets & Tableaux</h3>
+            <div class="code-block">
+<span class="keyword">const</span> user = { id: <span class="number">1</span>, name: <span class="string">'Ada'</span> };
+<span class="keyword">const</span> arr = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
+<span class="keyword">const</span> user2 = { ...user, role: <span class="string">'admin'</span> };
+<span class="keyword">const</span> arr2 = [...arr, <span class="number">4</span>];
+            </div>
+            <h3>Map & Set</h3>
+            <div class="code-block">
+<span class="keyword">const</span> m = <span class="keyword">new</span> Map([[<span class="string">'a'</span>, <span class="number">1</span>]]);
+<span class="keyword">const</span> s = <span class="keyword">new</span> Set([<span class="number">1</span>, <span class="number">2</span>, <span class="number">2</span>]); <span class="comment">// {1,2}</span>
+            </div>
+            <h3>Classes & Prototype</h3>
+            <div class="code-block">
+<span class="keyword">class</span> Person {
+  <span class="keyword">constructor</span>(name) { <span class="keyword">this</span>.name = name; }
+  hello() { <span class="keyword">return</span> <span class="string">`Hi ${this.name}`</span>; }
+}
+<span class="keyword">class</span> Dev <span class="keyword">extends</span> Person {
+  hello() { <span class="keyword">return</span> <span class="string">`👩‍💻 ${super.hello()}`</span>; }
+}
+            </div>
+        </div>
+
+        <div class="section" id="modules">
+            <h2>6. Modules (import/export)</h2>
+            <div class="code-block">
+<span class="comment">// math.js</span>
+<span class="keyword">export</span> <span class="keyword">const</span> PI = <span class="number">3.14159</span>;
+<span class="keyword">export default</span> <span class="keyword">function</span> area(r) { <span class="keyword">return</span> PI * r * r; }
+
+<span class="comment">// index.js</span>
+<span class="keyword">import</span> area, { PI } <span class="keyword">from</span> <span class="string">'./math.js'</span>;
+<span class="function">console</span>.log(PI, area(<span class="number">2</span>));
+            </div>
+            <div class="note">
+                <strong>💡 Navigateur:</strong> utilisez <code>&lt;script type="module"&gt;</code>. Node: activez ESM avec <code>"type": "module"</code> dans <code>package.json</code>.
+            </div>
+        </div>
+
+        <div class="section" id="async">
+            <h2>7. Asynchronisme (Event Loop, Promises, async/await)</h2>
+            <h3>Promise de base</h3>
+            <div class="code-block">
+<span class="keyword">const</span> delay = (ms) => <span class="keyword">new</span> Promise(res => setTimeout(res, ms));
+<span class="keyword">await</span> delay(<span class="number">500</span>);
+            </div>
+            <h3>async/await + try/catch</h3>
+            <div class="code-block">
+<span class="keyword">async</span> <span class="keyword">function</span> fetchUser(id) {
+  <span class="keyword">try</span> {
+    <span class="keyword">const</span> res = <span class="keyword">await</span> fetch(<span class="string">`https://api.example.com/users/${id}`</span>);
+    <span class="keyword">if</span> (!res.ok) <span class="keyword">throw</span> <span class="keyword">new</span> Error(<span class="string">`HTTP ${res.status}`</span>);
+    <span class="keyword">return</span> <span class="keyword">await</span> res.json();
+  } <span class="keyword">catch</span> (e) {
+    <span class="function">console</span>.error(<span class="string">'Erreur:'</span>, e);
+    <span class="keyword">throw</span> e;
+  }
+}
+            </div>
+            <h3>Paralléliser</h3>
+            <div class="code-block">
+<span class="keyword">const</span> [u1, u2] = <span class="keyword">await</span> Promise.all([fetchUser(<span class="number">1</span>), fetchUser(<span class="number">2</span>)]);
+            </div>
+        </div>
+
+        <div class="section" id="dom">
+            <h2>8. DOM & Événements (Navigateur)</h2>
+            <div class="code-block">
+<span class="keyword">const</span> btn = document.querySelector(<span class="string">'#btn'</span>);
+btn.addEventListener(<span class="string">'click'</span>, () => {
+  <span class="keyword">const</span> el = document.createElement(<span class="string">'p'</span>);
+  el.textContent = <span class="string">'Bonjour DOM!'</span>;
+  document.body.appendChild(el);
+});
+            </div>
+            <div class="example">
+                <div class="example-header">Exemple: Script de module</div>
+                <div class="example-content">
+                    <div class="code-block">
+&lt;script type=<span class="string">"module"</span>&gt;
+  <span class="keyword">import</span> { format } <span class="keyword">from</span> <span class="string">'https://cdn.skypack.dev/date-fns'</span>;
+  document.getElementById(<span class="string">'now'</span>).textContent = format(<span class="keyword">new</span> Date(), <span class="string">'yyyy-MM-dd HH:mm'</span>);
+&lt;/script&gt;
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="node">
+            <h2>9. Node.js (FS, HTTP, npm)</h2>
+            <h3>Fichiers (FS)</h3>
+            <div class="code-block">
+<span class="keyword">import</span> { readFile, writeFile } <span class="keyword">from</span> <span class="string">'node:fs/promises'</span>;
+<span class="keyword">await</span> writeFile(<span class="string">'data.txt'</span>, <span class="string">'hello'</span>);
+<span class="keyword">const</span> txt = <span class="keyword">await</span> readFile(<span class="string">'data.txt'</span>, <span class="string">'utf8'</span>);
+            </div>
+            <h3>Serveur HTTP minimal</h3>
+            <div class="code-block">
+<span class="keyword">import</span> http <span class="keyword">from</span> <span class="string">'node:http'</span>;
+<span class="keyword">const</span> server = http.createServer((req, res) => {
+  res.writeHead(<span class="number">200</span>, { <span class="string">'content-type'</span>: <span class="string">'application/json'</span> });
+  res.end(JSON.stringify({ ok: <span class="keyword">true</span> }));
+});
+server.listen(<span class="number">3000</span>);
+            </div>
+            <div class="note"><strong>💡 npm</strong>: <code>npm init -y</code>, <code>npm run dev</code> avec nodemon, <code>type: module</code> pour ESM.</div>
+        </div>
+
+        <div class="section" id="testing">
+            <h2>10. Tests & Qualité</h2>
+            <div class="code-block">
+<span class="comment">// Vitest (exemple)</span>
+<span class="keyword">import</span> { describe, it, expect } <span class="keyword">from</span> <span class="string">'vitest'</span>;
+<span class="keyword">import</span> sum <span class="keyword">from</span> <span class="string">'./sum.js'</span>;
+
+describe(<span class="string">'sum'</span>, () => {
+  it(<span class="string">'adds numbers'</span>, () => {
+    expect(sum(<span class="number">2</span>, <span class="number">3</span>)).toBe(<span class="number">5</span>);
+  });
+});
+            </div>
+            <div class="note"><strong>Qualité</strong>: ESLint + Prettier, CI, coverage, revues.</div>
+        </div>
+
+        <div class="section" id="performance">
+            <h2>11. Performance & Mémoire</h2>
+            <div class="code-block">
+<span class="comment">// Mémoïsation simple</span>
+<span class="keyword">const</span> memo = (fn) => {
+  <span class="keyword">const</span> cache = <span class="keyword">new</span> Map();
+  <span class="keyword">return</span> (...args) => {
+    <span class="keyword">const</span> k = JSON.stringify(args);
+    <span class="keyword">if</span> (cache.has(k)) <span class="keyword">return</span> cache.get(k);
+    <span class="keyword">const</span> v = fn(...args);
+    cache.set(k, v);
+    <span class="keyword">return</span> v;
+  };
+};
+            </div>
+            <div class="note"><strong>Conseils</strong>: éviter les copies inutiles, profiler, limiter les allocations, Streams en Node.</div>
+        </div>
+
+        <div class="section" id="security">
+            <h2>12. Sécurité</h2>
+            <ul style="margin-left:20px;">
+                <li><strong>XSS</strong>: échapper les entrées, utiliser CSP, éviter <code>innerHTML</code>.</li>
+                <li><strong>CSRF</strong>: tokens anti-CSRF, SameSite cookies.</li>
+                <li><strong>Dépendances</strong>: <code>npm audit</code>, mise à jour régulière.</li>
+                <li><strong>Secrets</strong>: variables d'environnement, ne pas commiter les clés.</li>
+            </ul>
+        </div>
+
+        <div class="section" id="patterns">
+            <h2>13. Bonnes Pratiques & Patterns</h2>
+            <ul style="margin-left:20px;">
+                <li><strong>Code clair</strong>: petites fonctions, noms explicites.</li>
+                <li><strong>Immutabilité</strong>: préférer des structures immuables.</li>
+                <li><strong>Gestion d'erreurs</strong>: try/catch, types d'erreurs, logs structurés.</li>
+                <li><strong>Modularité</strong>: séparer métiers, I/O et infra.</li>
+            </ul>
+            <div class="example">
+                <div class="example-header">Pattern: Module</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="comment">// user.service.js</span>
+<span class="keyword">export</span> <span class="keyword">function</span> makeUserService(api) {
+  <span class="keyword">return</span> {
+    <span class="keyword">async</span> get(id) { <span class="keyword">return</span> api.get(<span class="string">`/users/${id}`</span>); },
+  };
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="typescript">
+            <h2>14. TypeScript</h2>
+            <div class="definition">
+                <strong>TypeScript</strong> ajoute un typage statique à JavaScript, améliorant la robustesse et l'autocomplétion.
+            </div>
+            <h3>Bases</h3>
+            <div class="code-block">
+<span class="keyword">type</span> User = { id: <span class="keyword">number</span>; name: <span class="keyword">string</span>; email?: <span class="keyword">string</span> };
+<span class="keyword">function</span> getName(u: User): <span class="keyword">string</span> { <span class="keyword">return</span> u.name; }
+<span class="keyword">const</span> add = (a: <span class="keyword">number</span>, b: <span class="keyword">number</span>): <span class="keyword">number</span> => a + b;
+            </div>
+            <h3>Génériques & Interfaces</h3>
+            <div class="code-block">
+<span class="keyword">interface</span> Result<T> { ok: <span class="keyword">boolean</span>; data?: T; error?: <span class="keyword">string</span>; }
+<span class="keyword">function</span> ok<T>(data: T): Result<T> { <span class="keyword">return</span> { ok: <span class="keyword">true</span>, data }; }
+            </div>
+            <div class="note"><strong>Config</strong>: <code>tsconfig.json</code>, <code>"module": "ESNext"</code>, <code>"target": "ES2020"</code>, strict mode recommandé.</div>
+        </div>
+
+        <div class="section" id="regex">
+            <h2>15. Regex & Manipulation de texte</h2>
+            <div class="code-block">
+<span class="keyword">const</span> emailRe = <span class="keyword">new</span> RegExp(<span class="string">"^[^@\n\s]+@[^@\n\s]+\.[^@\n\s]+$"</span>);
+emailRe.test(<span class="string">"ada@ex.com"</span>);
+<span class="keyword">const</span> m = <span class="string">"abc123"</span>.match(/(\w+)(\d+)/);
+            </div>
+            <div class="note">API: <code>String.prototype.match/replace/replaceAll/split</code>, flags <code>g i m s u y</code>.</div>
+        </div>
+
+        <div class="section" id="dates-intl">
+            <h2>16. Dates, Temps & Intl</h2>
+            <div class="code-block">
+<span class="keyword">const</span> d = <span class="keyword">new</span> Date(<span class="string">'2024-10-10T12:00:00Z'</span>);
+<span class="keyword">const</span> s = <span class="keyword">new</span> Intl.DateTimeFormat(<span class="string">'fr-FR'</span>, { dateStyle: <span class="string">'long'</span>, timeStyle: <span class="string">'short'</span> }).format(d);
+<span class="keyword">const</span> n = <span class="keyword">new</span> Intl.NumberFormat(<span class="string">'fr-FR'</span>, { style: <span class="string">'currency'</span>, currency: <span class="string">'EUR'</span> }).format(<span class="number">1234.56</span>);
+            </div>
+        </div>
+
+        <div class="section" id="errors">
+            <h2>17. Gestion d'erreurs</h2>
+            <div class="code-block">
+<span class="keyword">class</span> AppError <span class="keyword">extends</span> Error { <span class="keyword">constructor</span>(msg, code = <span class="string">'APP_ERROR'</span>) { <span class="keyword">super</span>(msg); <span class="keyword">this</span>.code = code; } }
+<span class="keyword">try</span> { <span class="keyword">throw new</span> AppError(<span class="string">'Oups'</span>, <span class="string">'E_OUPS'</span>); } <span class="keyword">catch</span> (e) { <span class="function">console</span>.error(e.code, e.message); }
+            </div>
+            <div class="note">Global: <code>window.onerror</code> / <code>process.on('uncaughtException')</code>, logs structurés JSON.</div>
+        </div>
+
+        <div class="section" id="json-storage">
+            <h2>18. JSON & Storage</h2>
+            <div class="code-block">
+<span class="keyword">const</span> obj = { a: <span class="number">1</span> };
+<span class="keyword">const</span> s = JSON.stringify(obj);
+<span class="keyword">const</span> back = JSON.parse(s);
+localStorage.setItem(<span class="string">'key'</span>, s);
+<span class="keyword">const</span> raw = localStorage.getItem(<span class="string">'key'</span>);
+            </div>
+        </div>
+
+        <div class="section" id="web-apis">
+            <h2>19. Web APIs avancées</h2>
+            <h3>fetch + AbortController</h3>
+            <div class="code-block">
+<span class="keyword">const</span> ctrl = <span class="keyword">new</span> AbortController();
+<span class="keyword">const</span> p = fetch(<span class="string">'/api'</span>, { signal: ctrl.signal });
+ctrl.abort();
+            </div>
+            <h3>WebSocket</h3>
+            <div class="code-block">
+<span class="keyword">const</span> ws = <span class="keyword">new</span> WebSocket(<span class="string">'wss://echo.websocket.events'</span>);
+ws.onopen = () => ws.send(<span class="string">'hello'</span>);
+ws.onmessage = (e) => <span class="function">console</span>.log(e.data);
+            </div>
+        </div>
+
+        <div class="section" id="dom-advanced">
+            <h2>20. DOM avancé</h2>
+            <div class="code-block">
+<span class="keyword">const</span> obs = <span class="keyword">new</span> IntersectionObserver((entries) => { entries.forEach(e => <span class="function">console</span>.log(e.isIntersecting)); });
+obs.observe(document.querySelector(<span class="string">'#target'</span>));
+            </div>
+            <div class="note">Voir aussi: <code>MutationObserver</code>, <code>ResizeObserver</code>, Virtualisation pour longues listes.</div>
+        </div>
+
+        <div class="section" id="workers-pwa">
+            <h2>21. Workers & PWA</h2>
+            <div class="code-block">
+<span class="comment">// worker.js</span>
+<span class="keyword">self</span>.onmessage = (e) => postMessage(e.data * <span class="number">2</span>);
+
+<span class="comment">// main</span>
+<span class="keyword">const</span> w = <span class="keyword">new</span> Worker(<span class="string">'worker.js'</span>);
+w.postMessage(<span class="number">21</span>);
+w.onmessage = (e) => <span class="function">console</span>.log(e.data);
+            </div>
+            <div class="note">PWA: Service Worker, Cache API, manifest.json, offline-first.</div>
+        </div>
+
+        <div class="section" id="node-advanced">
+            <h2>22. Node.js avancé</h2>
+            <h3>Streams</h3>
+            <div class="code-block">
+<span class="keyword">import</span> { createReadStream, createWriteStream } <span class="keyword">from</span> <span class="string">'node:fs'</span>;
+createReadStream(<span class="string">'in.txt'</span>).pipe(createWriteStream(<span class="string">'out.txt'</span>));
+            </div>
+            <h3>Buffer, Path, Process</h3>
+            <div class="code-block">
+<span class="keyword">import</span> { resolve } <span class="keyword">from</span> <span class="string">'node:path'</span>;
+<span class="keyword">const</span> b = Buffer.from(<span class="string">'6869'</span>, <span class="string">'hex'</span>); <span class="function">console</span>.log(b.toString(<span class="string">'utf8'</span>));
+<span class="function">console</span>.log(resolve(<span class="string">'.'</span>), process.pid);
+            </div>
+            <h3>Child Process & Events</h3>
+            <div class="code-block">
+<span class="keyword">import</span> { spawn } <span class="keyword">from</span> <span class="string">'node:child_process'</span>;
+<span class="keyword">const</span> ls = spawn(<span class="string">'node'</span>, [<span class="string">'-v'</span>]);
+ls.stdout.on(<span class="string">'data'</span>, d => <span class="function">console</span>.log(String(d)));
+            </div>
+        </div>
+
+        <div class="section" id="tools-tests">
+            <h2>23. Outils & Tests (détails)</h2>
+            <div class="code-block">
+<span class="comment">// ESLint + Prettier (extraits de config)</span>
+{
+  <span class="string">"extends"</span>: [<span class="string">"eslint:recommended"</span>],
+  <span class="string">"env"</span>: { <span class="string">"es2022"</span>: <span class="keyword">true</span>, <span class="string">"node"</span>: <span class="keyword">true</span>, <span class="string">"browser"</span>: <span class="keyword">true</span> }
+}
+            </div>
+            <div class="note">Tests: Vitest/Jest, coverage, CI GitHub Actions, snapshots, mocks.</div>
+        </div>
+
+        <div class="section" id="perf-advanced">
+            <h2>24. Performance avancée</h2>
+            <div class="code-block">
+<span class="comment">// Microtasks vs Macrotasks</span>
+queueMicrotask(() => <span class="function">console</span>.log(<span class="string">'micro'</span>));
+setTimeout(() => <span class="function">console</span>.log(<span class="string">'macro'</span>));
+            </div>
+            <div class="note">Profiler (DevTools, Node --inspect), flamegraphs, éviter les fuites (listeners non nettoyés).</div>
+        </div>
+
+        <div class="section" id="security-advanced">
+            <h2>25. Sécurité avancée</h2>
+            <ul style="margin-left:20px;">
+                <li><strong>CSP</strong>: limiter les sources script/style.</li>
+                <li><strong>Escaping</strong>: DOMPurify pour HTML non fiable.</li>
+                <li><strong>Dépendances</strong>: verrouillage versions, audit CI.</li>
+                <li><strong>Node</strong>: limiter <code>child_process</code>, valider entrées, timeouts réseau.</li>
+            </ul>
+        </div>
+
+        <div class="section" id="patterns-architecture">
+            <h2>26. Patterns & Architecture</h2>
+            <ul style="margin-left:20px;">
+                <li><strong>FP</strong>: fonctions pures, composition.</li>
+                <li><strong>Factory, Strategy, Pub/Sub</strong>: découplage.</li>
+                <li><strong>DI</strong>: inversion des dépendances.</li>
+                <li><strong>Clean Architecture</strong>: domaines, adapters, tests au centre.</li>
+            </ul>
+        </div>
+
+    </div>
+</body>
+</html>

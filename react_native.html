@@ -1,0 +1,3755 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bible Complète React Native</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 4px solid #61dafb;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            color: #282c34;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            font-size: 20px;
+            color: #666;
+        }
+        .nav { display: flex; justify-content: center; gap: 16px; margin-top: 12px; }
+        .nav a { color: #2196f3; text-decoration: none; font-weight: 600; }
+        .nav a:hover { text-decoration: underline; }
+        
+        .toc {
+            background: #f9f9f9;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-left: 4px solid #61dafb;
+        }
+        
+        .toc h2 {
+            margin-bottom: 20px;
+            color: #282c34;
+        }
+        
+        .toc ul {
+            list-style: none;
+        }
+        
+        .toc li {
+            padding: 8px 0;
+        }
+        
+        .toc a {
+            color: #61dafb;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+        }
+        
+        .section h2 {
+            font-size: 36px;
+            color: #282c34;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #61dafb;
+        }
+        
+        .section h3 {
+            font-size: 24px;
+            color: #61dafb;
+            margin: 25px 0 15px;
+        }
+        
+        .section h4 {
+            font-size: 20px;
+            color: #555;
+            margin: 20px 0 10px;
+        }
+        
+        .definition {
+            background: #e3f2fd;
+            padding: 20px;
+            border-left: 4px solid #2196f3;
+            margin: 20px 0;
+        }
+        
+        .note {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        
+        .warning {
+            background: #f8d7da;
+            padding: 15px;
+            border-left: 4px solid #dc3545;
+            margin: 20px 0;
+        }
+        
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        
+        .code-block .keyword {
+            color: #c678dd;
+        }
+        
+        .code-block .string {
+            color: #98c379;
+        }
+        
+        .code-block .function {
+            color: #61dafb;
+        }
+        
+        .code-block .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        table th {
+            background: #61dafb;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        
+        table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .example {
+            margin: 30px 0;
+            border: 2px solid #61dafb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .example-header {
+            background: #61dafb;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+        }
+        
+        .example-content {
+            padding: 20px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 Bible React Native</h1>
+            <p class="subtitle">Guide Complet et Référence Ultime</p>
+            <p style="margin-top: 10px; color: #999;">Version 2024 - Pour React Native 0.72+</p>
+            <div class="nav">
+                <a href="react_native.html">React Native</a>
+                <a href="javascript.html">JavaScript</a>
+            </div>
+        </div>
+
+        <div class="toc">
+            <h2>📑 Table des Matières</h2>
+            <ul>
+                <li><a href="#introduction">1. Introduction à React Native</a></li>
+                <li><a href="#hooks">2. Les Hooks React</a></li>
+                <li><a href="#components">3. Composants de Base</a></li>
+                <li><a href="#layout">4. Layout et Flexbox</a></li>
+                <li><a href="#navigation">5. Navigation</a></li>
+                <li><a href="#storage">6. Stockage de Données</a></li>
+                <li><a href="#api">7. Appels API</a></li>
+                <li><a href="#performance">8. Optimisation des Performances</a></li>
+                <li><a href="#patterns">9. Bonnes Pratiques et Patterns</a></li>
+                <li><a href="#advanced-components">10. Composants Avancés</a></li>
+                <li><a href="#advanced-patterns">11. Patterns Avancés et Techniques</a></li>
+                <li><a href="#testing">12. Tests et Qualité du Code</a></li>
+                <li><a href="#security">13. Sécurité</a></li>
+                <li><a href="#deployment">14. Déploiement</a></li>
+                <li><a href="#debug">15. Debug & DevTools</a></li>
+                <li><a href="#styling-theme">16. Styling & Thème</a></li>
+                <li><a href="#accessibilite">17. Accessibilité</a></li>
+                <li><a href="#animations">18. Animations</a></li>
+                <li><a href="#native-modules">19. Modules natifs & Permissions</a></li>
+                <li><a href="#nav-patterns">20. Patterns de Navigation</a></li>
+                <li><a href="#perf-advanced-rn">21. Performance avancée</a></li>
+                <li><a href="#testing-advanced">22. Tests avancés</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="introduction">
+            <h2>1. Introduction à React Native</h2>
+            
+            <div class="definition">
+                <strong>React Native</strong> est un framework open-source créé par Meta (Facebook) qui permet de développer des applications mobiles natives pour iOS et Android en utilisant JavaScript et React. Il utilise les composants natifs de chaque plateforme pour offrir une expérience utilisateur optimale.
+            </div>
+
+            <h3>Architecture de Base</h3>
+            <div class="code-block">
+<span class="keyword">import</span> React <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { SafeAreaView, StyleSheet, Text } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> <span class="function">App</span> = () => {
+  <span class="keyword">return</span> (
+    &lt;SafeAreaView style={styles.container}&gt;
+      &lt;Text&gt;Hello React Native!&lt;/Text&gt;
+    &lt;/SafeAreaView&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  container: {
+    flex: <span class="string">1</span>,
+    justifyContent: <span class="string">'center'</span>,
+    alignItems: <span class="string">'center'</span>,
+  },
+});
+
+<span class="keyword">export default</span> App;
+            </div>
+        </div>
+
+        <div class="section" id="hooks">
+            <h2>2. Les Hooks React</h2>
+
+            <h3>2.1 useState</h3>
+            <div class="definition">
+                <strong>useState</strong> est un Hook qui permet d'ajouter un état local à un composant fonctionnel. Il retourne un tableau avec deux éléments : la valeur actuelle de l'état et une fonction pour le mettre à jour.
+            </div>
+
+            <h4>Syntaxe</h4>
+            <div class="code-block">
+<span class="keyword">const</span> [state, setState] = <span class="function">useState</span>(initialValue);
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple 1 : Compteur Simple</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> React, { useState } <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { View, Text, Button, StyleSheet } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> <span class="function">Counter</span> = () => {
+  <span class="keyword">const</span> [count, setCount] = <span class="function">useState</span>(<span class="string">0</span>);
+
+  <span class="keyword">return</span> (
+    &lt;View style={styles.container}&gt;
+      &lt;Text style={styles.text}&gt;Compteur: {count}&lt;/Text&gt;
+      &lt;Button title=<span class="string">"Incrémenter"</span> onPress={() => <span class="function">setCount</span>(count + <span class="string">1</span>)} /&gt;
+      &lt;Button title=<span class="string">"Décrémenter"</span> onPress={() => <span class="function">setCount</span>(count - <span class="string">1</span>)} /&gt;
+      &lt;Button title=<span class="string">"Réinitialiser"</span> onPress={() => <span class="function">setCount</span>(<span class="string">0</span>)} /&gt;
+    &lt;/View&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  container: {
+    padding: <span class="string">20</span>,
+    gap: <span class="string">10</span>,
+  },
+  text: {
+    fontSize: <span class="string">24</span>,
+    fontWeight: <span class="string">'bold'</span>,
+    marginBottom: <span class="string">20</span>,
+  },
+});
+                    </div>
+                </div>
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple 2 : Formulaire avec useState</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">const</span> <span class="function">LoginForm</span> = () => {
+  <span class="keyword">const</span> [email, setEmail] = <span class="function">useState</span>(<span class="string">''</span>);
+  <span class="keyword">const</span> [password, setPassword] = <span class="function">useState</span>(<span class="string">''</span>);
+  <span class="keyword">const</span> [isLoading, setIsLoading] = <span class="function">useState</span>(<span class="string">false</span>);
+
+  <span class="keyword">const</span> <span class="function">handleLogin</span> = <span class="keyword">async</span> () => {
+    <span class="function">setIsLoading</span>(<span class="string">true</span>);
+    <span class="comment">// Logique de connexion</span>
+    <span class="keyword">await</span> <span class="function">login</span>(email, password);
+    <span class="function">setIsLoading</span>(<span class="string">false</span>);
+  };
+
+  <span class="keyword">return</span> (
+    &lt;View&gt;
+      &lt;TextInput
+        placeholder=<span class="string">"Email"</span>
+        value={email}
+        onChangeText={setEmail}
+      />
+      &lt;TextInput
+        placeholder=<span class="string">"Password"</span>
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+      />
+      &lt;Button title=<span class="string">"Se connecter"</span> onPress={handleLogin} disabled={isLoading} />
+    &lt;/View&gt;
+  );
+};
+                    </div>
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>💡 Bonnes Pratiques :</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Ne jamais modifier directement l'état, toujours utiliser setState</li>
+                    <li>Utiliser la forme fonctionnelle de setState pour les mises à jour basées sur l'état précédent</li>
+                    <li>Regrouper les états liés dans un objet plutôt que d'avoir plusieurs useState</li>
+                </ul>
+            </div>
+
+            <h3>2.2 useEffect</h3>
+            <div class="definition">
+                <strong>useEffect</strong> est un Hook qui permet d'exécuter des effets de bord dans les composants fonctionnels. Il remplace les méthodes de cycle de vie comme componentDidMount, componentDidUpdate et componentWillUnmount.
+            </div>
+
+            <h4>Syntaxe</h4>
+            <div class="code-block">
+<span class="function">useEffect</span>(() => {
+  <span class="comment">// Code à exécuter</span>
+  
+  <span class="keyword">return</span> () => {
+    <span class="comment">// Fonction de nettoyage (optionnelle)</span>
+  };
+}, [dependencies]); <span class="comment">// Tableau de dépendances</span>
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple 1 : Chargement de données au montage</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> React, { useState, useEffect } <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { View, Text, ActivityIndicator } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> <span class="function">UserProfile</span> = ({ userId }) => {
+  <span class="keyword">const</span> [user, setUser] = <span class="function">useState</span>(<span class="string">null</span>);
+  <span class="keyword">const</span> [loading, setLoading] = <span class="function">useState</span>(<span class="string">true</span>);
+  <span class="keyword">const</span> [error, setError] = <span class="function">useState</span>(<span class="string">null</span>);
+
+  <span class="function">useEffect</span>(() => {
+    <span class="keyword">const</span> <span class="function">fetchUser</span> = <span class="keyword">async</span> () => {
+      <span class="keyword">try</span> {
+        <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">`https://api.example.com/users/${userId}`</span>);
+        <span class="keyword">const</span> data = <span class="keyword">await</span> response.<span class="function">json</span>();
+        <span class="function">setUser</span>(data);
+      } <span class="keyword">catch</span> (err) {
+        <span class="function">setError</span>(err.message);
+      } <span class="keyword">finally</span> {
+        <span class="function">setLoading</span>(<span class="string">false</span>);
+      }
+    };
+
+    <span class="function">fetchUser</span>();
+  }, [userId]); <span class="comment">// Se déclenche quand userId change</span>
+
+  <span class="keyword">if</span> (loading) <span class="keyword">return</span> &lt;ActivityIndicator /&gt;;
+  <span class="keyword">if</span> (error) <span class="keyword">return</span> &lt;Text&gt;Erreur: {error}&lt;/Text&gt;;
+
+  <span class="keyword">return</span> (
+    &lt;View&gt;
+      &lt;Text&gt;{user.name}&lt;/Text&gt;
+      &lt;Text&gt;{user.email}&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+};
+                    </div>
+                </div>
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple 2 : Timer avec nettoyage</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">const</span> <span class="function">Timer</span> = () => {
+  <span class="keyword">const</span> [seconds, setSeconds] = <span class="function">useState</span>(<span class="string">0</span>);
+
+  <span class="function">useEffect</span>(() => {
+    <span class="keyword">const</span> interval = <span class="function">setInterval</span>(() => {
+      <span class="function">setSeconds</span>(prev => prev + <span class="string">1</span>);
+    }, <span class="string">1000</span>);
+
+    <span class="comment">// Fonction de nettoyage appelée au démontage</span>
+    <span class="keyword">return</span> () => <span class="function">clearInterval</span>(interval);
+  }, []); <span class="comment">// Tableau vide = exécution unique au montage</span>
+
+  <span class="keyword">return</span> &lt;Text&gt;Temps écoulé: {seconds}s&lt;/Text&gt;;
+};
+                    </div>
+                </div>
+            </div>
+
+            <h4>Types de dépendances useEffect</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dépendances</th>
+                        <th>Comportement</th>
+                        <th>Cas d'usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>[] (vide)</td>
+                        <td>S'exécute une seule fois au montage</td>
+                        <td>Chargement initial de données, configuration</td>
+                    </tr>
+                    <tr>
+                        <td>Pas de tableau</td>
+                        <td>S'exécute à chaque rendu</td>
+                        <td>Rarement utilisé, peut causer des boucles infinies</td>
+                    </tr>
+                    <tr>
+                        <td>[var1, var2]</td>
+                        <td>S'exécute quand var1 ou var2 change</td>
+                        <td>Réagir aux changements de props ou state</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>2.3 useContext</h3>
+            <div class="definition">
+                <strong>useContext</strong> permet d'accéder aux valeurs d'un Context sans avoir à utiliser un Consumer. C'est idéal pour partager des données globales comme le thème, l'utilisateur connecté, ou les préférences de langue.
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : Gestion du thème global</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> React, { createContext, useContext, useState } <span class="keyword">from</span> <span class="string">'react'</span>;
+
+<span class="comment">// Créer le contexte</span>
+<span class="keyword">const</span> ThemeContext = <span class="function">createContext</span>();
+
+<span class="comment">// Provider personnalisé</span>
+<span class="keyword">export const</span> <span class="function">ThemeProvider</span> = ({ children }) => {
+  <span class="keyword">const</span> [isDark, setIsDark] = <span class="function">useState</span>(<span class="string">false</span>);
+
+  <span class="keyword">const</span> theme = {
+    background: isDark ? <span class="string">'#000'</span> : <span class="string">'#fff'</span>,
+    text: isDark ? <span class="string">'#fff'</span> : <span class="string">'#000'</span>,
+    toggleTheme: () => <span class="function">setIsDark</span>(!isDark),
+  };
+
+  <span class="keyword">return</span> (
+    &lt;ThemeContext.Provider value={theme}&gt;
+      {children}
+    &lt;/ThemeContext.Provider&gt;
+  );
+};
+
+<span class="comment">// Hook personnalisé pour utiliser le contexte</span>
+<span class="keyword">export const</span> <span class="function">useTheme</span> = () => {
+  <span class="keyword">const</span> context = <span class="function">useContext</span>(ThemeContext);
+  <span class="keyword">if</span> (!context) {
+    <span class="keyword">throw new</span> <span class="function">Error</span>(<span class="string">'useTheme must be used within ThemeProvider'</span>);
+  }
+  <span class="keyword">return</span> context;
+};
+
+<span class="comment">// Utilisation dans un composant</span>
+<span class="keyword">const</span> <span class="function">ThemedComponent</span> = () => {
+  <span class="keyword">const</span> { background, text, toggleTheme } = <span class="function">useTheme</span>();
+
+  <span class="keyword">return</span> (
+    &lt;View style={{ backgroundColor: background }}&gt;
+      &lt;Text style={{ color: text }}&gt;Texte avec thème&lt;/Text&gt;
+      &lt;Button title=<span class="string">"Changer le thème"</span> onPress={toggleTheme} />
+    &lt;/View&gt;
+  );
+};
+                    </div>
+                </div>
+            </div>
+
+            <h3>2.4 useRef</h3>
+            <div class="definition">
+                <strong>useRef</strong> retourne un objet mutable dont la propriété .current peut être initialisée et persiste pendant toute la durée de vie du composant. Utile pour accéder aux éléments DOM/Native ou stocker des valeurs mutables sans déclencher de re-render.
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : Focus automatique sur un input</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> React, { useRef, useEffect } <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { TextInput, View, Button } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> <span class="function">AutoFocusInput</span> = () => {
+  <span class="keyword">const</span> inputRef = <span class="function">useRef</span>(<span class="string">null</span>);
+
+  <span class="function">useEffect</span>(() => {
+    <span class="comment">// Focus automatique au montage</span>
+    inputRef.current?.focus();
+  }, []);
+
+  <span class="keyword">const</span> <span class="function">handleClear</span> = () => {
+    inputRef.current?.clear();
+    inputRef.current?.focus();
+  };
+
+  <span class="keyword">return</span> (
+    &lt;View&gt;
+      &lt;TextInput
+        ref={inputRef}
+        placeholder=<span class="string">"Tapez quelque chose..."</span>
+      />
+      &lt;Button title=<span class="string">"Effacer"</span> onPress={handleClear} />
+    &lt;/View&gt;
+  );
+};
+                    </div>
+                </div>
+            </div>
+
+            <h3>2.5 useMemo et useCallback</h3>
+            <div class="definition">
+                <strong>useMemo</strong> mémorise le résultat d'un calcul coûteux et ne le recalcule que si les dépendances changent.<br>
+                <strong>useCallback</strong> mémorise une fonction et ne la recrée que si les dépendances changent.
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : Optimisation des performances</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> React, { useState, useMemo, useCallback } <span class="keyword">from</span> <span class="string">'react'</span>;
+
+<span class="keyword">const</span> <span class="function">ExpensiveList</span> = ({ items }) => {
+  <span class="keyword">const</span> [filter, setFilter] = <span class="function">useState</span>(<span class="string">''</span>);
+
+  <span class="comment">// useMemo pour calculs coûteux</span>
+  <span class="keyword">const</span> filteredItems = <span class="function">useMemo</span>(() => {
+    <span class="function">console.log</span>(<span class="string">'Filtrage des items...'</span>);
+    <span class="keyword">return</span> items.<span class="function">filter</span>(item => 
+      item.name.<span class="function">toLowerCase</span>().<span class="function">includes</span>(filter.<span class="function">toLowerCase</span>())
+    );
+  }, [items, filter]);
+
+  <span class="comment">// useCallback pour mémoriser les fonctions</span>
+  <span class="keyword">const</span> handlePress = <span class="function">useCallback</span>((item) => {
+    <span class="function">console.log</span>(<span class="string">'Item cliqué:'</span>, item);
+  }, []);
+
+  <span class="keyword">return</span> (
+    &lt;View&gt;
+      &lt;TextInput
+        value={filter}
+        onChangeText={setFilter}
+        placeholder=<span class="string">"Rechercher..."</span>
+      />
+      {filteredItems.<span class="function">map</span>(item => (
+        &lt;TouchableOpacity key={item.id} onPress={() => <span class="function">handlePress</span>(item)}&gt;
+          &lt;Text&gt;{item.name}&lt;/Text&gt;
+        &lt;/TouchableOpacity&gt;
+      ))}
+    &lt;/View&gt;
+  );
+};
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="components">
+            <h2>3. Composants de Base</h2>
+
+            <h3>3.1 View</h3>
+            <div class="definition">
+                <strong>View</strong> est le composant de conteneur le plus fondamental. Il est équivalent à une &lt;div&gt; en HTML et sert de conteneur pour d'autres composants. Il supporte les styles, le layout Flexbox, et la gestion des événements tactiles.
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : Layouts avec View</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> { View, StyleSheet } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> <span class="function">LayoutExamples</span> = () => {
+  <span class="keyword">return</span> (
+    &lt;View style={styles.container}&gt;
+      <span class="comment">{/* Conteneur horizontal */}</span>
+      &lt;View style={styles.row}&gt;
+        &lt;View style={styles.box} /&gt;
+        &lt;View style={styles.box} /&gt;
+        &lt;View style={styles.box} /&gt;
+      &lt;/View&gt;
+
+      <span class="comment">{/* Conteneur vertical */}</span>
+      &lt;View style={styles.column}&gt;
+        &lt;View style={styles.box} /&gt;
+        &lt;View style={styles.box} /&gt;
+      &lt;/View&gt;
+
+      <span class="comment">{/* Vue avec bordure et ombre */}</span>
+      &lt;View style={styles.card}&gt;
+        &lt;Text&gt;Carte stylisée&lt;/Text&gt;
+      &lt;/View&gt;
+    &lt;/View&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  container: {
+    flex: <span class="string">1</span>,
+    padding: <span class="string">20</span>,
+  },
+  row: {
+    flexDirection: <span class="string">'row'</span>,
+    justifyContent: <span class="string">'space-between'</span>,
+  },
+  column: {
+    flexDirection: <span class="string">'column'</span>,
+    alignItems: <span class="string">'center'</span>,
+  },
+  box: {
+    width: <span class="string">50</span>,
+    height: <span class="string">50</span>,
+    backgroundColor: <span class="string">'#61dafb'</span>,
+  },
+  card: {
+    backgroundColor: <span class="string">'white'</span>,
+    padding: <span class="string">20</span>,
+    borderRadius: <span class="string">10</span>,
+    shadowColor: <span class="string">'#000'</span>,
+    shadowOffset: { width: <span class="string">0</span>, height: <span class="string">2</span> },
+    shadowOpacity: <span class="string">0.25</span>,
+    shadowRadius: <span class="string">3.84</span>,
+    elevation: <span class="string">5</span>, <span class="comment">// Pour Android</span>
+  },
+});
+                    </div>
+                </div>
+            </div>
+
+            <h3>3.2 Text</h3>
+            <div class="definition">
+                <strong>Text</strong> est le composant pour afficher du texte. Tout le texte doit être encapsulé dans un composant Text. Il supporte le style, les événements tactiles, et l'imbrication.
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : Styles de texte variés</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">const</span> <span class="function">TextExamples</span> = () => {
+  <span class="keyword">return</span> (
+    &lt;View style={styles.container}&gt;
+      &lt;Text style={styles.title}&gt;Titre Principal&lt;/Text&gt;
+      
+      &lt;Text style={styles.subtitle}&gt;Sous-titre&lt;/Text&gt;
+      
+      &lt;Text style={styles.paragraph}&gt;
+        Ceci est un paragraphe normal avec du texte qui peut s'étendre 
+        sur plusieurs lignes automatiquement.
+      &lt;/Text&gt;
+
+      <span class="comment">{/* Texte imbriqué avec styles */}</span>
+      &lt;Text style={styles.paragraph}&gt;
+        Vous pouvez avoir du texte &lt;Text style={styles.bold}&gt;en gras&lt;/Text&gt;,{' '}
+        &lt;Text style={styles.italic}&gt;en italique&lt;/Text&gt;, ou{' '}
+        &lt;Text style={styles.underline}&gt;souligné&lt;/Text&gt;.
+      &lt;/Text&gt;
+
+      <span class="comment">{/* Texte cliquable */}</span>
+      &lt;Text 
+        style={styles.link}
+        onPress={() => <span class="function">console.log</span>(<span class="string">'Lien cliqué'</span>)}
+      &gt;
+        Cliquez ici
+      &lt;/Text&gt;
+
+      <span class="comment">{/* Texte avec limitation de lignes */}</span>
+      &lt;Text 
+        numberOfLines={<span class="string">2</span>}
+        ellipsizeMode=<span class="string">"tail"</span>
+        style={styles.paragraph}
+      &gt;
+        Ce texte très long sera tronqué après deux lignes avec des points 
+        de suspension à la fin pour indiquer qu'il y a plus de contenu.
+      &lt;/Text&gt;
+    &lt;/View&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  container: {
+    padding: <span class="string">20</span>,
+  },
+  title: {
+    fontSize: <span class="string">32</span>,
+    fontWeight: <span class="string">'bold'</span>,
+    color: <span class="string">'#282c34'</span>,
+    marginBottom: <span class="string">10</span>,
+  },
+  subtitle: {
+    fontSize: <span class="string">24</span>,
+    fontWeight: <span class="string">'600'</span>,
+    color: <span class="string">'#61dafb'</span>,
+    marginBottom: <span class="string">15</span>,
+  },
+  paragraph: {
+    fontSize: <span class="string">16</span>,
+    lineHeight: <span class="string">24</span>,
+    color: <span class="string">'#333'</span>,
+    marginBottom: <span class="string">10</span>,
+  },
+  bold: {
+    fontWeight: <span class="string">'bold'</span>,
+  },
+  italic: {
+    fontStyle: <span class="string">'italic'</span>,
+  },
+  underline: {
+    textDecorationLine: <span class="string">'underline'</span>,
+  },
+  link: {
+    fontSize: <span class="string">16</span>,
+    color: <span class="string">'#61dafb'</span>,
+    textDecorationLine: <span class="string">'underline'</span>,
+  },
+});
+                    </div>
+                </div>
+            </div>
+
+            <h3>3.3 ScrollView</h3>
+            <div class="definition">
+                <strong>ScrollView</strong> est un conteneur défilable qui peut contenir plusieurs composants et vues. Il rend tous ses enfants immédiatement, ce qui le rend adapté pour des listes courtes. Pour de longues listes, préférez FlatList.
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : ScrollView avec contenu varié</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> { ScrollView, RefreshControl } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> <span class="function">ScrollViewExample</span> = () => {
+  <span class="keyword">const</span> [refreshing, setRefreshing] = <span class="function">useState</span>(<span class="string">false</span>);
+
+  <span class="keyword">const</span> <span class="function">onRefresh</span> = () => {
+    <span class="function">setRefreshing</span>(<span class="string">true</span>);
+    <span class="comment">// Simuler un chargement</span>
+    <span class="function">setTimeout</span>(() => {
+      <span class="function">setRefreshing</span>(<span class="string">false</span>);
+    }, <span class="string">2000</span>);
+  };
+
+  <span class="keyword">return</span> (
+    &lt;ScrollView
+      style={styles.scrollView}
+      contentContainerStyle={styles.contentContainer}
+      showsVerticalScrollIndicator={<span class="string">true</span>}
+      refreshControl={
+        &lt;RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }
+    &gt;
+      &lt;Text style={styles.title}&gt;Défilez vers le bas&lt;/Text&gt;
+      
+      {[...<span class="function">Array</span>(<span class="string">20</span>)].<span class="function">map</span>((_, index) => (
+        &lt;View key={index} style={styles.item}&gt;
+          &lt;Text&gt;Item {index + <span class="string">1</span>}&lt;/Text&gt;
+        &lt;/View&gt;
+      ))}
+      
+      <span class="comment">// ScrollView horizontal</span>
+      &lt;ScrollView 
+        horizontal 
+        showsHorizontalScrollIndicator={<span class="string">false</span>}
+        style={styles.horizontalScroll}
+      &gt;
+        {[...<span class="function">Array</span>(<span class="string">10</span>)].<span class="function">map</span>((_, index) => (
+          &lt;View key={index} style={styles.horizontalItem}&gt;
+            &lt;Text&gt;{index + <span class="string">1</span>}&lt;/Text&gt;
+          &lt;/View&gt;
+        ))}
+      &lt;/ScrollView&gt;
+    &lt;/ScrollView&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  scrollView: {
+    flex: <span class="string">1</span>,
+  },
+  contentContainer: {
+    padding: <span class="string">20</span>,
+  },
+  item: {
+    padding: <span class="string">20</span>,
+    marginBottom: <span class="string">10</span>,
+    backgroundColor: <span class="string">'#f0f0f0'</span>,
+    borderRadius: <span class="string">8</span>,
+  },
+  horizontalScroll: {
+    marginTop: <span class="string">20</span>,
+  },
+  horizontalItem: {
+    width: <span class="string">100</span>,
+    height: <span class="string">100</span>,
+    backgroundColor: <span class="string">'#61dafb'</span>,
+    marginRight: <span class="string">10</span>,
+    justifyContent: <span class="string">'center'</span>,
+    alignItems: <span class="string">'center'</span>,
+    borderRadius: <span class="string">8</span>,
+  },
+});
+                    </div>
+                </div>
+            </div>
+
+            <h3>3.4 FlatList</h3>
+            <div class="definition">
+                <strong>FlatList</strong> est un composant performant pour afficher des listes défilantes. Il n'affiche que les éléments visibles à l'écran (virtualisation), ce qui le rend idéal pour de grandes listes.
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : FlatList avec fonctionnalités avancées</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> { FlatList, ActivityIndicator } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> <span class="function">FlatListExample</span> = () => {
+  <span class="keyword">const</span> [data, setData] = <span class="function">useState</span>([]);
+  <span class="keyword">const</span> [loading, setLoading] = <span class="function">useState</span>(<span class="string">false</span>);
+  <span class="keyword">const</span> [page, setPage] = <span class="function">useState</span>(<span class="string">1</span>);
+
+  <span class="function">useEffect</span>(() => {
+    <span class="function">loadData</span>();
+  }, []);
+
+  <span class="keyword">const</span> <span class="function">loadData</span> = <span class="keyword">async</span> () => {
+    <span class="function">setLoading</span>(<span class="string">true</span>);
+    <span class="comment">// Simuler un appel API</span>
+    <span class="keyword">const</span> newData = [...<span class="function">Array</span>(<span class="string">20</span>)].<span class="function">map</span>((_, i) => ({
+      id: <span class="function">String</span>(data.length + i),
+      title: <span class="string">`Item ${data.length + i + 1}`</span>,
+      description: <span class="string">`Description de l'item ${data.length + i + 1}`</span>,
+    }));
+    <span class="function">setData</span>([...data, ...newData]);
+    <span class="function">setLoading</span>(<span class="string">false</span>);
+  };
+
+  <span class="keyword">const</span> <span class="function">loadMore</span> = () => {
+    <span class="keyword">if</span> (!loading) {
+      <span class="function">setPage</span>(page + <span class="string">1</span>);
+      <span class="function">loadData</span>();
+    }
+  };
+
+  <span class="keyword">const</span> <span class="function">renderItem</span> = ({ item }) => (
+    &lt;TouchableOpacity 
+      style={styles.listItem}
+      onPress={() => <span class="function">console.log</span>(<span class="string">'Pressé:'</span>, item.id)}
+    &gt;
+      &lt;Text style={styles.itemTitle}&gt;{item.title}&lt;/Text&gt;
+      &lt;Text style={styles.itemDescription}&gt;{item.description}&lt;/Text&gt;
+    &lt;/TouchableOpacity&gt;
+  );
+
+  <span class="keyword">const</span> <span class="function">renderFooter</span> = () => {
+    <span class="keyword">if</span> (!loading) <span class="keyword">return null</span>;
+    <span class="keyword">return</span> &lt;ActivityIndicator style={{ margin: <span class="string">20</span> }} />;
+  };
+
+  <span class="keyword">const</span> <span class="function">renderEmpty</span> = () => (
+    &lt;View style={styles.emptyContainer}&gt;
+      &lt;Text&gt;Aucune donnée disponible&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+
+  <span class="keyword">return</span> (
+    &lt;FlatList
+      data={data}
+      renderItem={renderItem}
+      keyExtractor={item => item.id}
+      ListFooterComponent={renderFooter}
+      ListEmptyComponent={renderEmpty}
+      onEndReached={loadMore}
+      onEndReachedThreshold={<span class="string">0.5</span>}
+      ItemSeparatorComponent={() => &lt;View style={styles.separator} />}
+      refreshing={loading}
+      onRefresh={loadData}
+    />
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  listItem: {
+    padding: <span class="string">20</span>,
+    backgroundColor: <span class="string">'white'</span>,
+  },
+  itemTitle: {
+    fontSize: <span class="string">18</span>,
+    fontWeight: <span class="string">'bold'</span>,
+    marginBottom: <span class="string">5</span>,
+  },
+  itemDescription: {
+    fontSize: <span class="string">14</span>,
+    color: <span class="string">'#666'</span>,
+  },
+  separator: {
+    height: <span class="string">1</span>,
+    backgroundColor: <span class="string">'#e0e0e0'</span>,
+  },
+  emptyContainer: {
+    flex: <span class="string">1</span>,
+    justifyContent: <span class="string">'center'</span>,
+    alignItems: <span class="string">'center'</span>,
+    padding: <span class="string">20</span>,
+  },
+});
+                    </div>
+                </div>
+            </div>
+
+            <h3>3.5 TouchableOpacity</h3>
+            <div class="definition">
+                <strong>TouchableOpacity</strong> est un wrapper qui répond aux touches en réduisant l'opacité du composant enveloppé. C'est le composant le plus utilisé pour créer des boutons personnalisés.
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : Boutons personnalisés</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">const</span> <span class="function">ButtonExamples</span> = () => {
+  <span class="keyword">const</span> [count, setCount] = <span class="function">useState</span>(<span class="string">0</span>);
+
+  <span class="keyword">return</span> (
+    &lt;View style={styles.container}&gt;
+      <span class="comment">{/* Bouton primaire */}</span>
+      &lt;TouchableOpacity 
+        style={styles.primaryButton}
+        onPress={() => <span class="function">setCount</span>(count + <span class="string">1</span>)}
+        activeOpacity={<span class="string">0.7</span>}
+      &gt;
+        &lt;Text style={styles.buttonText}&gt;Bouton Primaire&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      <span class="comment">{/* Bouton secondaire */}</span>
+      &lt;TouchableOpacity 
+        style={styles.secondaryButton}
+        onPress={() => <span class="function">setCount</span>(count - <span class="string">1</span>)}
+      &gt;
+        &lt;Text style={styles.secondaryButtonText}&gt;Bouton Secondaire&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      <span class="comment">{/* Bouton désactivé */}</span>
+      &lt;TouchableOpacity 
+        style={[styles.primaryButton, styles.disabledButton]}
+        disabled={<span class="string">true</span>}
+      &gt;
+        &lt;Text style={styles.buttonText}&gt;Bouton Désactivé&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      <span class="comment">{/* Bouton avec icône */}</span>
+      &lt;TouchableOpacity 
+        style={styles.iconButton}
+        onPress={() => <span class="function">console.log</span>(<span class="string">'Like!'</span>)}
+      &gt;
+        &lt;Text style={styles.icon}&gt;❤️&lt;/Text&gt;
+        &lt;Text style={styles.buttonText}&gt;J'aime ({count})&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      <span class="comment">{/* Bouton flottant (FAB) */}</span>
+      &lt;TouchableOpacity style={styles.fab}&gt;
+        &lt;Text style={styles.fabText}&gt;+&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  container: {
+    flex: <span class="string">1</span>,
+    padding: <span class="string">20</span>,
+    gap: <span class="string">15</span>,
+  },
+  primaryButton: {
+    backgroundColor: <span class="string">'#61dafb'</span>,
+    padding: <span class="string">15</span>,
+    borderRadius: <span class="string">8</span>,
+    alignItems: <span class="string">'center'</span>,
+  },
+  secondaryButton: {
+    backgroundColor: <span class="string">'white'</span>,
+    padding: <span class="string">15</span>,
+    borderRadius: <span class="string">8</span>,
+    alignItems: <span class="string">'center'</span>,
+    borderWidth: <span class="string">2</span>,
+    borderColor: <span class="string">'#61dafb'</span>,
+  },
+  disabledButton: {
+    backgroundColor: <span class="string">'#ccc'</span>,
+    opacity: <span class="string">0.6</span>,
+  },
+  buttonText: {
+    color: <span class="string">'white'</span>,
+    fontSize: <span class="string">16</span>,
+    fontWeight: <span class="string">'bold'</span>,
+  },
+  secondaryButtonText: {
+    color: <span class="string">'#61dafb'</span>,
+    fontSize: <span class="string">16</span>,
+    fontWeight: <span class="string">'bold'</span>,
+  },
+  iconButton: {
+    backgroundColor: <span class="string">'#ff6b6b'</span>,
+    padding: <span class="string">15</span>,
+    borderRadius: <span class="string">8</span>,
+    flexDirection: <span class="string">'row'</span>,
+    alignItems: <span class="string">'center'</span>,
+    justifyContent: <span class="string">'center'</span>,
+    gap: <span class="string">10</span>,
+  },
+  icon: {
+    fontSize: <span class="string">24</span>,
+  },
+  fab: {
+    position: <span class="string">'absolute'</span>,
+    bottom: <span class="string">30</span>,
+    right: <span class="string">30</span>,
+    width: <span class="string">60</span>,
+    height: <span class="string">60</span>,
+    borderRadius: <span class="string">30</span>,
+    backgroundColor: <span class="string">'#61dafb'</span>,
+    justifyContent: <span class="string">'center'</span>,
+    alignItems: <span class="string">'center'</span>,
+    elevation: <span class="string">5</span>,
+    shadowColor: <span class="string">'#000'</span>,
+    shadowOffset: { width: <span class="string">0</span>, height: <span class="string">2</span> },
+    shadowOpacity: <span class="string">0.25</span>,
+    shadowRadius: <span class="string">3.84</span>,
+  },
+  fabText: {
+    color: <span class="string">'white'</span>,
+    fontSize: <span class="string">32</span>,
+    fontWeight: <span class="string">'bold'</span>,
+  },
+});
+                    </div>
+                </div>
+            </div>
+
+            <h3>3.6 TextInput</h3>
+            <div class="definition">
+                <strong>TextInput</strong> est un composant pour saisir du texte via le clavier. Il supporte divers types de clavier, validation, auto-complétion, et bien plus.
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : Formulaire complet avec TextInput</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">const</span> <span class="function">FormExample</span> = () => {
+  <span class="keyword">const</span> [form, setForm] = <span class="function">useState</span>({
+    name: <span class="string">''</span>,
+    email: <span class="string">''</span>,
+    password: <span class="string">''</span>,
+    phone: <span class="string">''</span>,
+    bio: <span class="string">''</span>,
+  });
+
+  <span class="keyword">const</span> <span class="function">updateField</span> = (field, value) => {
+    <span class="function">setForm</span>({ ...form, [field]: value });
+  };
+
+  <span class="keyword">return</span> (
+    &lt;ScrollView style={styles.container}&gt;
+      <span class="comment">{/* Input texte simple */}</span>
+      &lt;View style={styles.inputGroup}&gt;
+        &lt;Text style={styles.label}&gt;Nom complet&lt;/Text&gt;
+        &lt;TextInput
+          style={styles.input}
+          value={form.name}
+          onChangeText={(text) => <span class="function">updateField</span>(<span class="string">'name'</span>, text)}
+          placeholder=<span class="string">"Entrez votre nom"</span>
+          placeholderTextColor=<span class="string">"#999"</span>
+          autoCapitalize=<span class="string">"words"</span>
+        />
+      &lt;/View&gt;
+
+      <span class="comment">{/* Input email */}</span>
+      &lt;View style={styles.inputGroup}&gt;
+        &lt;Text style={styles.label}&gt;Email&lt;/Text&gt;
+        &lt;TextInput
+          style={styles.input}
+          value={form.email}
+          onChangeText={(text) => <span class="function">updateField</span>(<span class="string">'email'</span>, text)}
+          placeholder=<span class="string">"exemple@email.com"</span>
+          keyboardType=<span class="string">"email-address"</span>
+          autoCapitalize=<span class="string">"none"</span>
+          autoComplete=<span class="string">"email"</span>
+        />
+      &lt;/View&gt;
+
+      <span class="comment">{/* Input mot de passe */}</span>
+      &lt;View style={styles.inputGroup}&gt;
+        &lt;Text style={styles.label}&gt;Mot de passe&lt;/Text&gt;
+        &lt;TextInput
+          style={styles.input}
+          value={form.password}
+          onChangeText={(text) => <span class="function">updateField</span>(<span class="string">'password'</span>, text)}
+          placeholder=<span class="string">"Mot de passe sécurisé"</span>
+          secureTextEntry
+          autoCapitalize=<span class="string">"none"</span>
+        />
+      &lt;/View&gt;
+
+      <span class="comment">{/* Input téléphone */}</span>
+      &lt;View style={styles.inputGroup}&gt;
+        &lt;Text style={styles.label}&gt;Téléphone&lt;/Text&gt;
+        &lt;TextInput
+          style={styles.input}
+          value={form.phone}
+          onChangeText={(text) => <span class="function">updateField</span>(<span class="string">'phone'</span>, text)}
+          placeholder=<span class="string">"+229 XX XX XX XX"</span>
+          keyboardType=<span class="string">"phone-pad"</span>
+          maxLength={<span class="string">15</span>}
+        />
+      &lt;/View&gt;
+
+      <span class="comment">{/* Input multiline */}</span>
+      &lt;View style={styles.inputGroup}&gt;
+        &lt;Text style={styles.label}&gt;Biographie&lt;/Text&gt;
+        &lt;TextInput
+          style={[styles.input, styles.textArea]}
+          value={form.bio}
+          onChangeText={(text) => <span class="function">updateField</span>(<span class="string">'bio'</span>, text)}
+          placeholder=<span class="string">"Parlez-nous de vous..."</span>
+          multiline
+          numberOfLines={<span class="string">4</span>}
+          textAlignVertical=<span class="string">"top"</span>
+        />
+      &lt;/View&gt;
+
+      &lt;TouchableOpacity style={styles.submitButton}&gt;
+        &lt;Text style={styles.submitText}&gt;Soumettre&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/ScrollView&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  container: {
+    flex: <span class="string">1</span>,
+    padding: <span class="string">20</span>,
+  },
+  inputGroup: {
+    marginBottom: <span class="string">20</span>,
+  },
+  label: {
+    fontSize: <span class="string">16</span>,
+    fontWeight: <span class="string">'600'</span>,
+    marginBottom: <span class="string">8</span>,
+    color: <span class="string">'#333'</span>,
+  },
+  input: {
+    borderWidth: <span class="string">1</span>,
+    borderColor: <span class="string">'#ddd'</span>,
+    borderRadius: <span class="string">8</span>,
+    padding: <span class="string">12</span>,
+    fontSize: <span class="string">16</span>,
+    backgroundColor: <span class="string">'white'</span>,
+  },
+  textArea: {
+    height: <span class="string">100</span>,
+    paddingTop: <span class="string">12</span>,
+  },
+  submitButton: {
+    backgroundColor: <span class="string">'#61dafb'</span>,
+    padding: <span class="string">15</span>,
+    borderRadius: <span class="string">8</span>,
+    alignItems: <span class="string">'center'</span>,
+    marginTop: <span class="string">10</span>,
+  },
+  submitText: {
+    color: <span class="string">'white'</span>,
+    fontSize: <span class="string">18</span>,
+    fontWeight: <span class="string">'bold'</span>,
+  },
+});
+                    </div>
+                </div>
+            </div>
+
+            <h3>3.7 Image</h3>
+            <div class="definition">
+                <strong>Image</strong> est un composant pour afficher différents types d'images : locales, réseau, base64. Il supporte le redimensionnement, le chargement lazy, et les modes d'ajustement.
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : Différents types d'images</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> { Image } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> <span class="function">ImageExample</span> = () => {
+  <span class="keyword">const</span> [loading, setLoading] = <span class="function">useState</span>(<span class="string">true</span>);
+
+  <span class="keyword">return</span> (
+    &lt;ScrollView style={styles.container}&gt;
+      <span class="comment">{/* Image locale */}</span>
+      &lt;Image
+        source={<span class="function">require</span>(<span class="string">'./assets/logo.png'</span>)}
+        style={styles.localImage}
+      />
+
+      <span class="comment">{/* Image depuis URL */}</span>
+      &lt;Image
+        source={{ uri: <span class="string">'https://reactnative.dev/img/tiny_logo.png'</span> }}
+        style={styles.networkImage}
+        onLoadStart={() => <span class="function">setLoading</span>(<span class="string">true</span>)}
+        onLoadEnd={() => <span class="function">setLoading</span>(<span class="string">false</span>)}
+      />
+      {loading && &lt;ActivityIndicator style={styles.loader} />}
+
+      <span class="comment">{/* Image avec resizeMode */}</span>
+      &lt;View style={styles.imageContainer}&gt;
+        &lt;Text&gt;cover&lt;/Text&gt;
+        &lt;Image
+          source={{ uri: <span class="string">'https://picsum.photos/200'</span> }}
+          style={styles.resizeImage}
+          resizeMode=<span class="string">"cover"</span>
+        />
+      &lt;/View&gt;
+
+      &lt;View style={styles.imageContainer}&gt;
+        &lt;Text&gt;contain&lt;/Text&gt;
+        &lt;Image
+          source={{ uri: <span class="string">'https://picsum.photos/200'</span> }}
+          style={styles.resizeImage}
+          resizeMode=<span class="string">"contain"</span>
+        />
+      &lt;/View&gt;
+
+      <span class="comment">{/* Image arrondie */}</span>
+      &lt;Image
+        source={{ uri: <span class="string">'https://i.pravatar.cc/150'</span> }}
+        style={styles.avatar}
+      />
+    &lt;/ScrollView&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  container: {
+    flex: <span class="string">1</span>,
+    padding: <span class="string">20</span>,
+  },
+  localImage: {
+    width: <span class="string">200</span>,
+    height: <span class="string">200</span>,
+    alignSelf: <span class="string">'center'</span>,
+    marginBottom: <span class="string">20</span>,
+  },
+  networkImage: {
+    width: <span class="string">'100%'</span>,
+    height: <span class="string">200</span>,
+    marginBottom: <span class="string">20</span>,
+  },
+  loader: {
+    marginTop: <span class="string">-110</span>,
+  },
+  imageContainer: {
+    marginBottom: <span class="string">20</span>,
+  },
+  resizeImage: {
+    width: <span class="string">'100%'</span>,
+    height: <span class="string">150</span>,
+    backgroundColor: <span class="string">'#f0f0f0'</span>,
+  },
+  avatar: {
+    width: <span class="string">100</span>,
+    height: <span class="string">100</span>,
+    borderRadius: <span class="string">50</span>,
+    alignSelf: <span class="string">'center'</span>,
+  },
+});
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="layout">
+            <h2>4. Layout et Flexbox</h2>
+
+            <div class="definition">
+                React Native utilise <strong>Flexbox</strong> pour le layout, similaire au CSS mais avec quelques différences. Par défaut, flexDirection est 'column' (contrairement au web où c'est 'row').
+            </div>
+
+            <h3>4.1 Propriétés Flexbox Principales</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Propriété</th>
+                        <th>Valeurs</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>flexDirection</td>
+                        <td>'row', 'column', 'row-reverse', 'column-reverse'</td>
+                        <td>Définit la direction principale du layout</td>
+                    </tr>
+                    <tr>
+                        <td>justifyContent</td>
+                        <td>'flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'</td>
+                        <td>Alignement sur l'axe principal</td>
+                    </tr>
+                    <tr>
+                        <td>alignItems</td>
+                        <td>'flex-start', 'center', 'flex-end', 'stretch', 'baseline'</td>
+                        <td>Alignement sur l'axe secondaire</td>
+                    </tr>
+                    <tr>
+                        <td>flex</td>
+                        <td>number</td>
+                        <td>Définit comment l'espace est distribué</td>
+                    </tr>
+                    <tr>
+                        <td>flexWrap</td>
+                        <td>'wrap', 'nowrap', 'wrap-reverse'</td>
+                        <td>Gestion du retour à la ligne</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="example">
+                <div class="example-header">Exemple : Layouts Flexbox courants</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">const</span> <span class="function">FlexboxLayouts</span> = () => {
+  <span class="keyword">return</span> (
+    &lt;ScrollView style={styles.container}&gt;
+      <span class="comment">{/* Layout centré */}</span>
+      &lt;View style={styles.section}&gt;
+        &lt;Text style={styles.title}&gt;Centré&lt;/Text&gt;
+        &lt;View style={styles.centered}&gt;
+          &lt;View style={styles.box} /&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+
+      <span class="comment">{/* Layout horizontal */}</span>
+      &lt;View style={styles.section}&gt;
+        &lt;Text style={styles.title}&gt;Horizontal avec espace&lt;/Text&gt;
+        &lt;View style={styles.horizontal}&gt;
+          &lt;View style={styles.box} /&gt;
+          &lt;View style={styles.box} /&gt;
+          &lt;View style={styles.box} /&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+
+      <span class="comment">{/* Layout avec flex */}</span>
+      &lt;View style={styles.section}&gt;
+        &lt;Text style={styles.title}&gt;Distribution avec flex&lt;/Text&gt;
+        &lt;View style={styles.flexContainer}&gt;
+          &lt;View style={[styles.box, { flex: <span class="string">1</span> }]} /&gt;
+          &lt;View style={[styles.box, { flex: <span class="string">2</span>, backgroundColor: <span class="string">'#4ecdc4'</span> }]} /&gt;
+          &lt;View style={[styles.box, { flex: <span class="string">1</span> }]} /&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+
+      <span class="comment">{/* Layout Grid-like */}</span>
+      &lt;View style={styles.section}&gt;
+        &lt;Text style={styles.title}&gt;Grille 2x2&lt;/Text&gt;
+        &lt;View style={styles.grid}&gt;
+          &lt;View style={styles.gridItem}&gt;&lt;Text&gt;1&lt;/Text&gt;&lt;/View&gt;
+          &lt;View style={styles.gridItem}&gt;&lt;Text&gt;2&lt;/Text&gt;&lt;/View&gt;
+          &lt;View style={styles.gridItem}&gt;&lt;Text&gt;3&lt;/Text&gt;&lt;/View&gt;
+          &lt;View style={styles.gridItem}&gt;&lt;Text&gt;4&lt;/Text&gt;&lt;/View&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+
+      <span class="comment">{/* Layout Card */}</span>
+      &lt;View style={styles.section}&gt;
+        &lt;Text style={styles.title}&gt;Card Layout&lt;/Text&gt;
+        &lt;View style={styles.card}&gt;
+          &lt;View style={styles.cardHeader}&gt;
+            &lt;Image 
+              source={{ uri: <span class="string">'https://i.pravatar.cc/50'</span> }}
+              style={styles.cardAvatar}
+            />
+            &lt;View style={styles.cardHeaderText}&gt;
+              &lt;Text style={styles.cardTitle}&gt;John Doe&lt;/Text&gt;
+              &lt;Text style={styles.cardSubtitle}&gt;Il y a 2 heures&lt;/Text&gt;
+            &lt;/View&gt;
+          &lt;/View&gt;
+          &lt;Text style={styles.cardContent}&gt;
+            Ceci est un exemple de card layout utilisant Flexbox pour 
+            organiser les éléments de manière responsive.
+          &lt;/Text&gt;
+          &lt;View style={styles.cardActions}&gt;
+            &lt;TouchableOpacity style={styles.cardButton}&gt;
+              &lt;Text&gt;❤️ J'aime&lt;/Text&gt;
+            &lt;/TouchableOpacity&gt;
+            &lt;TouchableOpacity style={styles.cardButton}&gt;
+              &lt;Text&gt;💬 Commenter&lt;/Text&gt;
+            &lt;/TouchableOpacity&gt;
+            &lt;TouchableOpacity style={styles.cardButton}&gt;
+              &lt;Text&gt;↗️ Partager&lt;/Text&gt;
+            &lt;/TouchableOpacity&gt;
+          &lt;/View&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+    &lt;/ScrollView&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  container: {
+    flex: <span class="string">1</span>,
+    backgroundColor: <span class="string">'#f5f5f5'</span>,
+  },
+  section: {
+    padding: <span class="string">20</span>,
+    marginBottom: <span class="string">20</span>,
+  },
+  title: {
+    fontSize: <span class="string">18</span>,
+    fontWeight: <span class="string">'bold'</span>,
+    marginBottom: <span class="string">10</span>,
+  },
+  centered: {
+    height: <span class="string">150</span>,
+    backgroundColor: <span class="string">'white'</span>,
+    justifyContent: <span class="string">'center'</span>,
+    alignItems: <span class="string">'center'</span>,
+  },
+  horizontal: {
+    flexDirection: <span class="string">'row'</span>,
+    justifyContent: <span class="string">'space-between'</span>,
+    backgroundColor: <span class="string">'white'</span>,
+    padding: <span class="string">20</span>,
+  },
+  flexContainer: {
+    flexDirection: <span class="string">'row'</span>,
+    height: <span class="string">100</span>,
+    gap: <span class="string">10</span>,
+  },
+  box: {
+    width: <span class="string">50</span>,
+    height: <span class="string">50</span>,
+    backgroundColor: <span class="string">'#61dafb'</span>,
+  },
+  grid: {
+    flexDirection: <span class="string">'row'</span>,
+    flexWrap: <span class="string">'wrap'</span>,
+    gap: <span class="string">10</span>,
+  },
+  gridItem: {
+    width: <span class="string">'48%'</span>,
+    height: <span class="string">100</span>,
+    backgroundColor: <span class="string">'#61dafb'</span>,
+    justifyContent: <span class="string">'center'</span>,
+    alignItems: <span class="string">'center'</span>,
+  },
+  card: {
+    backgroundColor: <span class="string">'white'</span>,
+    borderRadius: <span class="string">12</span>,
+    padding: <span class="string">15</span>,
+    shadowColor: <span class="string">'#000'</span>,
+    shadowOffset: { width: <span class="string">0</span>, height: <span class="string">2</span> },
+    shadowOpacity: <span class="string">0.1</span>,
+    shadowRadius: <span class="string">4</span>,
+    elevation: <span class="string">3</span>,
+  },
+  cardHeader: {
+    flexDirection: <span class="string">'row'</span>,
+    alignItems: <span class="string">'center'</span>,
+    marginBottom: <span class="string">15</span>,
+  },
+  cardAvatar: {
+    width: <span class="string">50</span>,
+    height: <span class="string">50</span>,
+    borderRadius: <span class="string">25</span>,
+    marginRight: <span class="string">12</span>,
+  },
+  cardHeaderText: {
+    flex: <span class="string">1</span>,
+  },
+  cardTitle: {
+    fontSize: <span class="string">16</span>,
+    fontWeight: <span class="string">'bold'</span>,
+  },
+  cardSubtitle: {
+    fontSize: <span class="string">14</span>,
+    color: <span class="string">'#666'</span>,
+  },
+  cardContent: {
+    fontSize: <span class="string">14</span>,
+    lineHeight: <span class="string">20</span>,
+    marginBottom: <span class="string">15</span>,
+  },
+  cardActions: {
+    flexDirection: <span class="string">'row'</span>,
+    justifyContent: <span class="string">'space-around'</span>,
+    paddingTop: <span class="string">15</span>,
+    borderTopWidth: <span class="string">1</span>,
+    borderTopColor: <span class="string">'#eee'</span>,
+  },
+  cardButton: {
+    padding: <span class="string">5</span>,
+  },
+});
+                    </div>
+                </div>
+            </div>
+
+            <h3>4.2 Dimensions et Responsive Design</h3>
+
+            <div class="example">
+                <div class="example-header">Exemple : Design Responsive</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> { Dimensions, Platform } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> { width, height } = Dimensions.<span class="function">get</span>(<span class="string">'window'</span>);
+<span class="keyword">const</span> isSmallDevice = width &lt; <span class="string">375</span>;
+
+<span class="keyword">const</span> <span class="function">ResponsiveComponent</span> = () => {
+  <span class="keyword">const</span> [dimensions, setDimensions] = <span class="function">useState</span>(
+    Dimensions.<span class="function">get</span>(<span class="string">'window'</span>)
+  );
+
+  <span class="function">useEffect</span>(() => {
+    <span class="keyword">const</span> subscription = Dimensions.<span class="function">addEventListener</span>(
+      <span class="string">'change'</span>,
+      ({ window }) => {
+        <span class="function">setDimensions</span>(window);
+      }
+    );
+    <span class="keyword">return</span> () => subscription?.remove();
+  }, []);
+
+  <span class="keyword">const</span> isPortrait = dimensions.height &gt; dimensions.width;
+
+  <span class="keyword">return</span> (
+    &lt;View style={styles.container}&gt;
+      &lt;Text&gt;Largeur: {dimensions.width}&lt;/Text&gt;
+      &lt;Text&gt;Hauteur: {dimensions.height}&lt;/Text&gt;
+      &lt;Text&gt;Orientation: {isPortrait ? <span class="string">'Portrait'</span> : <span class="string">'Paysage'</span>}&lt;/Text&gt;
+      
+      &lt;View 
+        style={[
+          styles.box,
+          isSmallDevice && styles.smallBox
+        ]}
+      />
+    &lt;/View&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  container: {
+    flex: <span class="string">1</span>,
+    padding: <span class="string">20</span>,
+  },
+  box: {
+    width: width * <span class="string">0.8</span>,
+    height: <span class="string">200</span>,
+    backgroundColor: <span class="string">'#61dafb'</span>,
+  },
+  smallBox: {
+    height: <span class="string">150</span>,
+  },
+});
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="navigation">
+            <h2>5. Navigation</h2>
+
+            <div class="definition">
+                <strong>React Navigation</strong> est la bibliothèque de navigation la plus populaire pour React Native. Elle offre plusieurs types de navigateurs : Stack, Tab, Drawer, etc.
+            </div>
+
+            <h3>5.1 Installation</h3>
+            <div class="code-block">
+npm install @react-navigation/native
+npm install react-native-screens react-native-safe-area-context
+npm install @react-navigation/native-stack
+npm install @react-navigation/bottom-tabs
+            </div>
+
+            <h3>5.2 Stack Navigator</h3>
+            <div class="example">
+                <div class="example-header">Exemple : Navigation Stack complète</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> { NavigationContainer } <span class="keyword">from</span> <span class="string">'@react-navigation/native'</span>;
+<span class="keyword">import</span> { createNativeStackNavigator } <span class="keyword">from</span> <span class="string">'@react-navigation/native-stack'</span>;
+
+<span class="keyword">const</span> Stack = <span class="function">createNativeStackNavigator</span>();
+
+<span class="comment">// Écran Home</span>
+<span class="keyword">const</span> <span class="function">HomeScreen</span> = ({ navigation }) => {
+  <span class="keyword">return</span> (
+    &lt;View style={styles.screen}&gt;
+      &lt;Text style={styles.title}&gt;Écran d'accueil&lt;/Text&gt;
+      
+      &lt;TouchableOpacity 
+        style={styles.button}
+        onPress={() => navigation.<span class="function">navigate</span>(<span class="string">'Details'</span>, { 
+          itemId: <span class="string">42</span>,
+          title: <span class="string">'Mon Item'</span>
+        })}
+      &gt;
+        &lt;Text style={styles.buttonText}&gt;Aller aux détails&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      &lt;TouchableOpacity 
+        style={styles.button}
+        onPress={() => navigation.<span class="function">navigate</span>(<span class="string">'Profile'</span>)}
+      &gt;
+        &lt;Text style={styles.buttonText}&gt;Voir le profil&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+};
+
+<span class="comment">// Écran Details</span>
+<span class="keyword">const</span> <span class="function">DetailsScreen</span> = ({ route, navigation }) => {
+  <span class="keyword">const</span> { itemId, title } = route.params;
+
+  <span class="keyword">return</span> (
+    &lt;View style={styles.screen}&gt;
+      &lt;Text style={styles.title}&gt;Détails&lt;/Text&gt;
+      &lt;Text&gt;Item ID: {itemId}&lt;/Text&gt;
+      &lt;Text&gt;Titre: {title}&lt;/Text&gt;
+
+      &lt;TouchableOpacity 
+        style={styles.button}
+        onPress={() => navigation.<span class="function">goBack</span>()}
+      &gt;
+        &lt;Text style={styles.buttonText}&gt;Retour&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      &lt;TouchableOpacity 
+        style={styles.button}
+        onPress={() => navigation.<span class="function">push</span>(<span class="string">'Details'</span>, {
+          itemId: <span class="function">Math.floor</span>(<span class="function">Math.random</span>() * <span class="string">100</span>),
+          title: <span class="string">'Nouvel Item'</span>
+        })}
+      &gt;
+        &lt;Text style={styles.buttonText}&gt;Empiler un autre écran&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      &lt;TouchableOpacity 
+        style={styles.button}
+        onPress={() => navigation.<span class="function">popToTop</span>()}
+      &gt;
+        &lt;Text style={styles.buttonText}&gt;Retour à l'accueil&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+};
+
+<span class="comment">// Écran Profile</span>
+<span class="keyword">const</span> <span class="function">ProfileScreen</span> = ({ navigation }) => {
+  <span class="keyword">return</span> (
+    &lt;View style={styles.screen}&gt;
+      &lt;Text style={styles.title}&gt;Profil&lt;/Text&gt;
+      &lt;TouchableOpacity 
+        style={styles.button}
+        onPress={() => navigation.<span class="function">goBack</span>()}
+      &gt;
+        &lt;Text style={styles.buttonText}&gt;Retour&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+};
+
+<span class="comment">// Configuration du Navigator</span>
+<span class="keyword">const</span> <span class="function">App</span> = () => {
+  <span class="keyword">return</span> (
+    &lt;NavigationContainer&gt;
+      &lt;Stack.Navigator
+        initialRouteName=<span class="string">"Home"</span>
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: <span class="string">'#61dafb'</span>,
+          },
+          headerTintColor: <span class="string">'#fff'</span>,
+          headerTitleStyle: {
+            fontWeight: <span class="string">'bold'</span>,
+          },
+        }}
+      &gt;
+        &lt;Stack.Screen 
+          name=<span class="string">"Home"</span> 
+          component={HomeScreen}
+          options={{ title: <span class="string">'Accueil'</span> }}
+        />
+        &lt;Stack.Screen 
+          name=<span class="string">"Details"</span> 
+          component={DetailsScreen}
+          options={({ route }) => ({ 
+            title: route.params?.title || <span class="string">'Détails'</span>
+          })}
+        />
+        &lt;Stack.Screen 
+          name=<span class="string">"Profile"</span> 
+          component={ProfileScreen}
+        />
+      &lt;/Stack.Navigator&gt;
+    &lt;/NavigationContainer&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  screen: {
+    flex: <span class="string">1</span>,
+    justifyContent: <span class="string">'center'</span>,
+    alignItems: <span class="string">'center'</span>,
+    padding: <span class="string">20</span>,
+  },
+  title: {
+    fontSize: <span class="string">24</span>,
+    fontWeight: <span class="string">'bold'</span>,
+    marginBottom: <span class="string">20</span>,
+  },
+  button: {
+    backgroundColor: <span class="string">'#61dafb'</span>,
+    padding: <span class="string">15</span>,
+    borderRadius: <span class="string">8</span>,
+    marginTop: <span class="string">10</span>,
+    width: <span class="string">'80%'</span>,
+  },
+  buttonText: {
+    color: <span class="string">'white'</span>,
+    textAlign: <span class="string">'center'</span>,
+    fontWeight: <span class="string">'bold'</span>,
+  },
+});
+                    </div>
+                </div>
+            </div>
+
+            <h3>5.3 Bottom Tab Navigator</h3>
+            <div class="example">
+                <div class="example-header">Exemple : Navigation par onglets</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> { createBottomTabNavigator } <span class="keyword">from</span> <span class="string">'@react-navigation/bottom-tabs'</span>;
+
+<span class="keyword">const</span> Tab = <span class="function">createBottomTabNavigator</span>();
+
+<span class="keyword">const</span> <span class="function">HomeTabScreen</span> = () => (
+  &lt;View style={styles.screen}&gt;
+    &lt;Text style={styles.title}&gt;🏠 Accueil&lt;/Text&gt;
+  &lt;/View&gt;
+);
+
+<span class="keyword">const</span> <span class="function">SearchTabScreen</span> = () => (
+  &lt;View style={styles.screen}&gt;
+    &lt;Text style={styles.title}&gt;🔍 Recherche&lt;/Text&gt;
+  &lt;/View&gt;
+);
+
+<span class="keyword">const</span> <span class="function">NotificationsTabScreen</span> = () => (
+  &lt;View style={styles.screen}&gt;
+    &lt;Text style={styles.title}&gt;🔔 Notifications&lt;/Text&gt;
+  &lt;/View&gt;
+);
+
+<span class="keyword">const</span> <span class="function">ProfileTabScreen</span> = () => (
+  &lt;View style={styles.screen}&gt;
+    &lt;Text style={styles.title}&gt;👤 Profil&lt;/Text&gt;
+  &lt;/View&gt;
+);
+
+<span class="keyword">const</span> <span class="function">TabNavigator</span> = () => {
+  <span class="keyword">return</span> (
+    &lt;Tab.Navigator
+      screenOptions={{
+        tabBarActiveTintColor: <span class="string">'#61dafb'</span>,
+        tabBarInactiveTintColor: <span class="string">'gray'</span>,
+        tabBarStyle: {
+          paddingBottom: <span class="string">5</span>,
+          paddingTop: <span class="string">5</span>,
+          height: <span class="string">60</span>,
+        },
+      }}
+    &gt;
+      &lt;Tab.Screen 
+        name=<span class="string">"HomeTab"</span> 
+        component={HomeTabScreen}
+        options={{
+          title: <span class="string">'Accueil'</span>,
+          tabBarIcon: ({ color, size }) => (
+            &lt;Text style={{ fontSize: size, color }}&gt;🏠&lt;/Text&gt;
+          ),
+        }}
+      />
+      &lt;Tab.Screen 
+        name=<span class="string">"Search"</span> 
+        component={SearchTabScreen}
+        options={{
+          title: <span class="string">'Recherche'</span>,
+          tabBarIcon: ({ color, size }) => (
+            &lt;Text style={{ fontSize: size, color }}&gt;🔍&lt;/Text&gt;
+          ),
+          tabBarBadge: <span class="string">3</span>,
+        }}
+      />
+      &lt;Tab.Screen 
+        name=<span class="string">"Notifications"</span> 
+        component={NotificationsTabScreen}
+        options={{
+          title: <span class="string">'Notifications'</span>,
+          tabBarIcon: ({ color, size }) => (
+            &lt;Text style={{ fontSize: size, color }}&gt;🔔&lt;/Text&gt;
+          ),
+        }}
+      />
+      &lt;Tab.Screen 
+        name=<span class="string">"ProfileTab"</span> 
+        component={ProfileTabScreen}
+        options={{
+          title: <span class="string">'Profil'</span>,
+          tabBarIcon: ({ color, size }) => (
+            &lt;Text style={{ fontSize: size, color }}&gt;👤&lt;/Text&gt;
+          ),
+        }}
+      />
+    &lt;/Tab.Navigator&gt;
+  );
+};
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="storage">
+            <h2>6. Stockage de Données</h2>
+
+            <h3>6.1 AsyncStorage</h3>
+            <div class="definition">
+                <strong>AsyncStorage</strong> est un système de stockage clé-valeur persistant, asynchrone et non chiffré pour React Native. Idéal pour stocker des préférences utilisateur, tokens, etc.
+            </div>
+
+            <h4>Installation</h4>
+            <div class="code-block">
+npm install @react-native-async-storage/async-storage
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : Utilisation d'AsyncStorage</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> AsyncStorage <span class="keyword">from</span> <span class="string">'@react-native-async-storage/async-storage'</span>;
+
+<span class="keyword">const</span> <span class="function">StorageExample</span> = () => {
+  <span class="keyword">const</span> [name, setName] = <span class="function">useState</span>(<span class="string">''</span>);
+  <span class="keyword">const</span> [storedName, setStoredName] = <span class="function">useState</span>(<span class="string">''</span>);
+
+  <span class="comment">// Charger les données au montage</span>
+  <span class="function">useEffect</span>(() => {
+    <span class="function">loadData</span>();
+  }, []);
+
+  <span class="comment">// Sauvegarder les données</span>
+  <span class="keyword">const</span> <span class="function">saveData</span> = <span class="keyword">async</span> () => {
+    <span class="keyword">try</span> {
+      <span class="keyword">await</span> AsyncStorage.<span class="function">setItem</span>(<span class="string">'@user_name'</span>, name);
+      <span class="function">alert</span>(<span class="string">'Données sauvegardées!'</span>);
+      <span class="function">loadData</span>();
+    } <span class="keyword">catch</span> (error) {
+      <span class="function">console.error</span>(<span class="string">'Erreur de sauvegarde:'</span>, error);
+    }
+  };
+
+  <span class="comment">// Charger les données</span>
+  <span class="keyword">const</span> <span class="function">loadData</span> = <span class="keyword">async</span> () => {
+    <span class="keyword">try</span> {
+      <span class="keyword">const</span> value = <span class="keyword">await</span> AsyncStorage.<span class="function">getItem</span>(<span class="string">'@user_name'</span>);
+      <span class="keyword">if</span> (value !== <span class="string">null</span>) {
+        <span class="function">setStoredName</span>(value);
+      }
+    } <span class="keyword">catch</span> (error) {
+      <span class="function">console.error</span>(<span class="string">'Erreur de chargement:'</span>, error);
+    }
+  };
+
+  <span class="comment">// Supprimer les données</span>
+  <span class="keyword">const</span> <span class="function">removeData</span> = <span class="keyword">async</span> () => {
+    <span class="keyword">try</span> {
+      <span class="keyword">await</span> AsyncStorage.<span class="function">removeItem</span>(<span class="string">'@user_name'</span>);
+      <span class="function">setStoredName</span>(<span class="string">''</span>);
+      <span class="function">alert</span>(<span class="string">'Données supprimées!'</span>);
+    } <span class="keyword">catch</span> (error) {
+      <span class="function">console.error</span>(<span class="string">'Erreur de suppression:'</span>, error);
+    }
+  };
+
+  <span class="comment">// Sauvegarder un objet complexe</span>
+  <span class="keyword">const</span> <span class="function">saveObject</span> = <span class="keyword">async</span> () => {
+    <span class="keyword">const</span> userData = {
+      name: name,
+      age: <span class="string">25</span>,
+      email: <span class="string">'user@example.com'</span>,
+      preferences: {
+        theme: <span class="string">'dark'</span>,
+        language: <span class="string">'fr'</span>,
+      },
+    };
+
+    <span class="keyword">try</span> {
+      <span class="keyword">await</span> AsyncStorage.<span class="function">setItem</span>(
+        <span class="string">'@user_data'</span>,
+        <span class="function">JSON.stringify</span>(userData)
+      );
+      <span class="function">alert</span>(<span class="string">'Objet sauvegardé!'</span>);
+    } <span class="keyword">catch</span> (error) {
+      <span class="function">console.error</span>(<span class="string">'Erreur:'</span>, error);
+    }
+  };
+
+  <span class="keyword">return</span> (
+    &lt;ScrollView style={styles.container}&gt;
+      &lt;Text style={styles.title}&gt;AsyncStorage Demo&lt;/Text&gt;
+
+      &lt;TextInput
+        style={styles.input}
+        value={name}
+        onChangeText={setName}
+        placeholder=<span class="string">"Entrez votre nom"</span>
+      />
+
+      &lt;TouchableOpacity style={styles.button} onPress={saveData}&gt;
+        &lt;Text style={styles.buttonText}&gt;Sauvegarder&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      &lt;TouchableOpacity style={styles.button} onPress={saveObject}&gt;
+        &lt;Text style={styles.buttonText}&gt;Sauvegarder Objet&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      &lt;TouchableOpacity style={styles.buttonSecondary} onPress={removeData}&gt;
+        &lt;Text style={styles.buttonText}&gt;Supprimer&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      {storedName ? (
+        &lt;View style={styles.result}&gt;
+          &lt;Text&gt;Nom stocké: {storedName}&lt;/Text&gt;
+        &lt;/View&gt;
+      ) : (
+        &lt;Text style={styles.noData}&gt;Aucune donnée stockée&lt;/Text&gt;
+      )}
+    &lt;/ScrollView&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  container: {
+    flex: <span class="string">1</span>,
+    padding: <span class="string">20</span>,
+  },
+  title: {
+    fontSize: <span class="string">24</span>,
+    fontWeight: <span class="string">'bold'</span>,
+    marginBottom: <span class="string">20</span>,
+  },
+  input: {
+    borderWidth: <span class="string">1</span>,
+    borderColor: <span class="string">'#ddd'</span>,
+    padding: <span class="string">12</span>,
+    borderRadius: <span class="string">8</span>,
+    marginBottom: <span class="string">15</span>,
+  },
+  button: {
+    backgroundColor: <span class="string">'#61dafb'</span>,
+    padding: <span class="string">15</span>,
+    borderRadius: <span class="string">8</span>,
+    marginBottom: <span class="string">10</span>,
+  },
+  buttonSecondary: {
+    backgroundColor: <span class="string">'#ff6b6b'</span>,
+    padding: <span class="string">15</span>,
+    borderRadius: <span class="string">8</span>,
+    marginBottom: <span class="string">10</span>,
+  },
+  buttonText: {
+    color: <span class="string">'white'</span>,
+    textAlign: <span class="string">'center'</span>,
+    fontWeight: <span class="string">'bold'</span>,
+  },
+  result: {
+    backgroundColor: <span class="string">'#e8f5e9'</span>,
+    padding: <span class="string">15</span>,
+    borderRadius: <span class="string">8</span>,
+    marginTop: <span class="string">20</span>,
+  },
+  noData: {
+    textAlign: <span class="string">'center'</span>,
+    color: <span class="string">'#999'</span>,
+    marginTop: <span class="string">20</span>,
+  },
+});
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="api">
+            <h2>7. Appels API</h2>
+
+            <h3>7.1 Fetch API</h3>
+            <div class="definition">
+                React Native inclut l'API <strong>fetch</strong> pour effectuer des requêtes HTTP. C'est la méthode standard pour communiquer avec des APIs REST.
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : CRUD complet avec Fetch</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">const</span> <span class="function">APIExample</span> = () => {
+  <span class="keyword">const</span> [users, setUsers] = <span class="function">useState</span>([]);
+  <span class="keyword">const</span> [loading, setLoading] = <span class="function">useState</span>(<span class="string">false</span>);
+  <span class="keyword">const</span> [error, setError] = <span class="function">useState</span>(<span class="string">null</span>);
+
+  <span class="comment">// GET - Récupérer des données</span>
+  <span class="keyword">const</span> <span class="function">fetchUsers</span> = <span class="keyword">async</span> () => {
+    <span class="function">setLoading</span>(<span class="string">true</span>);
+    <span class="function">setError</span>(<span class="string">null</span>);
+    
+    <span class="keyword">try</span> {
+      <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/users'</span>);
+      
+      <span class="keyword">if</span> (!response.ok) {
+        <span class="keyword">throw new</span> <span class="function">Error</span>(<span class="string">`HTTP error! status: ${response.status}`</span>);
+      }
+      
+      <span class="keyword">const</span> data = <span class="keyword">await</span> response.<span class="function">json</span>();
+      <span class="function">setUsers</span>(data);
+    } <span class="keyword">catch</span> (err) {
+      <span class="function">setError</span>(err.message);
+      <span class="function">console.error</span>(<span class="string">'Erreur fetch:'</span>, err);
+    } <span class="keyword">finally</span> {
+      <span class="function">setLoading</span>(<span class="string">false</span>);
+    }
+  };
+
+  <span class="comment">// POST - Créer des données</span>
+  <span class="keyword">const</span> <span class="function">createUser</span> = <span class="keyword">async</span> () => {
+    <span class="keyword">const</span> newUser = {
+      name: <span class="string">'John Doe'</span>,
+      email: <span class="string">'john@example.com'</span>,
+      username: <span class="string">'johndoe'</span>,
+    };
+
+    <span class="keyword">try</span> {
+      <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/users'</span>, {
+        method: <span class="string">'POST'</span>,
+        headers: {
+          <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span>,
+        },
+        body: <span class="function">JSON.stringify</span>(newUser),
+      });
+
+      <span class="keyword">const</span> data = <span class="keyword">await</span> response.<span class="function">json</span>();
+      <span class="function">console.log</span>(<span class="string">'Utilisateur créé:'</span>, data);
+      <span class="function">alert</span>(<span class="string">'Utilisateur créé avec succès!'</span>);
+    } <span class="keyword">catch</span> (err) {
+      <span class="function">console.error</span>(<span class="string">'Erreur création:'</span>, err);
+    }
+  };
+
+  <span class="comment">// PUT - Mettre à jour des données</span>
+  <span class="keyword">const</span> <span class="function">updateUser</span> = <span class="keyword">async</span> (userId) => {
+    <span class="keyword">const</span> updatedUser = {
+      name: <span class="string">'John Doe Updated'</span>,
+      email: <span class="string">'john.updated@example.com'</span>,
+    };
+
+    <span class="keyword">try</span> {
+      <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function">fetch</span>(
+        <span class="string">`https://jsonplaceholder.typicode.com/users/${userId}`</span>,
+        {
+          method: <span class="string">'PUT'</span>,
+          headers: {
+            <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span>,
+          },
+          body: <span class="function">JSON.stringify</span>(updatedUser),
+        }
+      );
+
+      <span class="keyword">const</span> data = <span class="keyword">await</span> response.<span class="function">json</span>();
+      <span class="function">console.log</span>(<span class="string">'Utilisateur mis à jour:'</span>, data);
+    } <span class="keyword">catch</span> (err) {
+      <span class="function">console.error</span>(<span class="string">'Erreur mise à jour:'</span>, err);
+    }
+  };
+
+  <span class="comment">// DELETE - Supprimer des données</span>
+  <span class="keyword">const</span> <span class="function">deleteUser</span> = <span class="keyword">async</span> (userId) => {
+    <span class="keyword">try</span> {
+      <span class="keyword">await</span> <span class="function">fetch</span>(
+        <span class="string">`https://jsonplaceholder.typicode.com/users/${userId}`</span>,
+        {
+          method: <span class="string">'DELETE'</span>,
+        }
+      );
+      <span class="function">alert</span>(<span class="string">'Utilisateur supprimé!'</span>);
+      <span class="function">setUsers</span>(users.<span class="function">filter</span>(u => u.id !== userId));
+    } <span class="keyword">catch</span> (err) {
+      <span class="function">console.error</span>(<span class="string">'Erreur suppression:'</span>, err);
+    }
+  };
+
+  <span class="function">useEffect</span>(() => {
+    <span class="function">fetchUsers</span>();
+  }, []);
+
+  <span class="keyword">if</span> (loading) {
+    <span class="keyword">return</span> (
+      &lt;View style={styles.centered}&gt;
+        &lt;ActivityIndicator size=<span class="string">"large"</span> color=<span class="string">"#61dafb"</span> />
+        &lt;Text&gt;Chargement...&lt;/Text&gt;
+      &lt;/View&gt;
+    );
+  }
+
+  <span class="keyword">if</span> (error) {
+    <span class="keyword">return</span> (
+      &lt;View style={styles.centered}&gt;
+        &lt;Text style={styles.error}&gt;Erreur: {error}&lt;/Text&gt;
+        &lt;Button title=<span class="string">"Réessayer"</span> onPress={fetchUsers} />
+      &lt;/View&gt;
+    );
+  }
+
+  <span class="keyword">return</span> (
+    &lt;View style={styles.container}&gt;
+      &lt;TouchableOpacity style={styles.button} onPress={createUser}&gt;
+        &lt;Text style={styles.buttonText}&gt;Créer un utilisateur&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      &lt;FlatList
+        data={users}
+        keyExtractor={item => item.id.<span class="function">toString</span>()}
+        renderItem={({ item }) => (
+          &lt;View style={styles.userCard}&gt;
+            &lt;Text style={styles.userName}&gt;{item.name}&lt;/Text&gt;
+            &lt;Text style={styles.userEmail}&gt;{item.email}&lt;/Text&gt;
+            &lt;View style={styles.actions}&gt;
+              &lt;TouchableOpacity 
+                onPress={() => <span class="function">updateUser</span>(item.id)}
+                style={styles.actionButton}
+              &gt;
+                &lt;Text&gt;✏️ Modifier&lt;/Text&gt;
+              &lt;/TouchableOpacity&gt;
+              &lt;TouchableOpacity 
+                onPress={() => <span class="function">deleteUser</span>(item.id)}
+                style={styles.actionButton}
+              &gt;
+                &lt;Text&gt;🗑️ Supprimer&lt;/Text&gt;
+              &lt;/TouchableOpacity&gt;
+            &lt;/View&gt;
+          &lt;/View&gt;
+        )}
+      />
+    &lt;/View&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  container: {
+    flex: <span class="string">1</span>,
+    padding: <span class="string">20</span>,
+  },
+  centered: {
+    flex: <span class="string">1</span>,
+    justifyContent: <span class="string">'center'</span>,
+    alignItems: <span class="string">'center'</span>,
+  },
+  button: {
+    backgroundColor: <span class="string">'#61dafb'</span>,
+    padding: <span class="string">15</span>,
+    borderRadius: <span class="string">8</span>,
+    marginBottom: <span class="string">20</span>,
+  },
+  buttonText: {
+    color: <span class="string">'white'</span>,
+    textAlign: <span class="string">'center'</span>,
+    fontWeight: <span class="string">'bold'</span>,
+  },
+  userCard: {
+    backgroundColor: <span class="string">'white'</span>,
+    padding: <span class="string">15</span>,
+    borderRadius: <span class="string">8</span>,
+    marginBottom: <span class="string">10</span>,
+    elevation: <span class="string">2</span>,
+  },
+  userName: {
+    fontSize: <span class="string">18</span>,
+    fontWeight: <span class="string">'bold'</span>,
+    marginBottom: <span class="string">5</span>,
+  },
+  userEmail: {
+    color: <span class="string">'#666'</span>,
+    marginBottom: <span class="string">10</span>,
+  },
+  actions: {
+    flexDirection: <span class="string">'row'</span>,
+    gap: <span class="string">10</span>,
+  },
+  actionButton: {
+    padding: <span class="string">8</span>,
+  },
+  error: {
+    color: <span class="string">'red'</span>,
+    fontSize: <span class="string">16</span>,
+    marginBottom: <span class="string">20</span>,
+  },
+});
+                    </div>
+                </div>
+            </div>
+
+            <h3>7.2 Axios (Alternative)</h3>
+            <div class="definition">
+                <strong>Axios</strong> est une bibliothèque HTTP populaire offrant plus de fonctionnalités que fetch (intercepteurs, timeout, etc.).
+            </div>
+
+            <div class="code-block">
+npm install axios
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : Utilisation d'Axios</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> axios <span class="keyword">from</span> <span class="string">'axios'</span>;
+
+<span class="comment">// Configuration de base</span>
+<span class="keyword">const</span> api = axios.<span class="function">create</span>({
+  baseURL: <span class="string">'https://jsonplaceholder.typicode.com'</span>,
+  timeout: <span class="string">10000</span>,
+  headers: {
+    <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span>,
+  },
+});
+
+<span class="comment">// Intercepteur de requête</span>
+api.interceptors.request.<span class="function">use</span>(
+  config => {
+    <span class="comment">// Ajouter un token par exemple</span>
+    <span class="keyword">const</span> token = <span class="string">'your-token'</span>;
+    <span class="keyword">if</span> (token) {
+      config.headers.Authorization = <span class="string">`Bearer ${token}`</span>;
+    }
+    <span class="keyword">return</span> config;
+  },
+  error => {
+    <span class="keyword">return</span> <span class="function">Promise.reject</span>(error);
+  }
+);
+
+<span class="comment">// Intercepteur de réponse</span>
+api.interceptors.response.<span class="function">use</span>(
+  response => response,
+  error => {
+    <span class="keyword">if</span> (error.response?.status === <span class="string">401</span>) {
+      <span class="comment">// Gérer la déconnexion</span>
+      <span class="function">console.log</span>(<span class="string">'Non autorisé'</span>);
+    }
+    <span class="keyword">return</span> <span class="function">Promise.reject</span>(error);
+  }
+);
+
+<span class="keyword">const</span> <span class="function">AxiosExample</span> = () => {
+  <span class="keyword">const</span> [posts, setPosts] = <span class="function">useState</span>([]);
+  <span class="keyword">const</span> [loading, setLoading] = <span class="function">useState</span>(<span class="string">false</span>);
+
+  <span class="comment">// GET avec Axios</span>
+  <span class="keyword">const</span> <span class="function">fetchPosts</span> = <span class="keyword">async</span> () => {
+    <span class="function">setLoading</span>(<span class="string">true</span>);
+    <span class="keyword">try</span> {
+      <span class="keyword">const</span> response = <span class="keyword">await</span> api.<span class="function">get</span>(<span class="string">'/posts'</span>);
+      <span class="function">setPosts</span>(response.data);
+    } <span class="keyword">catch</span> (error) {
+      <span class="function">console.error</span>(<span class="string">'Erreur:'</span>, error.message);
+    } <span class="keyword">finally</span> {
+      <span class="function">setLoading</span>(<span class="string">false</span>);
+    }
+  };
+
+  <span class="comment">// POST avec Axios</span>
+  <span class="keyword">const</span> <span class="function">createPost</span> = <span class="keyword">async</span> (postData) => {
+    <span class="keyword">try</span> {
+      <span class="keyword">const</span> response = <span class="keyword">await</span> api.<span class="function">post</span>(<span class="string">'/posts'</span>, postData);
+      <span class="function">console.log</span>(<span class="string">'Post créé:'</span>, response.data);
+      <span class="keyword">return</span> response.data;
+    } <span class="keyword">catch</span> (error) {
+      <span class="function">console.error</span>(<span class="string">'Erreur création:'</span>, error);
+    }
+  };
+
+  <span class="comment">// Requêtes parallèles</span>
+  <span class="keyword">const</span> <span class="function">fetchMultiple</span> = <span class="keyword">async</span> () => {
+    <span class="keyword">try</span> {
+      <span class="keyword">const</span> [postsRes, usersRes, commentsRes] = <span class="keyword">await</span> <span class="function">Promise.all</span>([
+        api.<span class="function">get</span>(<span class="string">'/posts'</span>),
+        api.<span class="function">get</span>(<span class="string">'/users'</span>),
+        api.<span class="function">get</span>(<span class="string">'/comments'</span>),
+      ]);
+
+      <span class="function">console.log</span>(<span class="string">'Posts:'</span>, postsRes.data);
+      <span class="function">console.log</span>(<span class="string">'Users:'</span>, usersRes.data);
+      <span class="function">console.log</span>(<span class="string">'Comments:'</span>, commentsRes.data);
+    } <span class="keyword">catch</span> (error) {
+      <span class="function">console.error</span>(<span class="string">'Erreur:'</span>, error);
+    }
+  };
+
+  <span class="function">useEffect</span>(() => {
+    <span class="function">fetchPosts</span>();
+  }, []);
+
+  <span class="keyword">return</span> (
+    &lt;View style={styles.container}&gt;
+      {loading ? (
+        &lt;ActivityIndicator size=<span class="string">"large"</span> />
+      ) : (
+        &lt;FlatList
+          data={posts}
+          keyExtractor={item => item.id.<span class="function">toString</span>()}
+          renderItem={({ item }) => (
+            &lt;View style={styles.postCard}&gt;
+              &lt;Text style={styles.postTitle}&gt;{item.title}&lt;/Text&gt;
+              &lt;Text&gt;{item.body}&lt;/Text&gt;
+            &lt;/View&gt;
+          )}
+        />
+      )}
+    &lt;/View&gt;
+  );
+};
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="performance">
+            <h2>8. Optimisation des Performances</h2>
+
+            <h3>8.1 React.memo</h3>
+            <div class="definition">
+                <strong>React.memo</strong> est un HOC qui mémorise un composant et ne le re-rend que si ses props changent.
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : Optimisation avec React.memo</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> React, { memo } <span class="keyword">from</span> <span class="string">'react'</span>;
+
+<span class="comment">// Composant non optimisé</span>
+<span class="keyword">const</span> <span class="function">ExpensiveComponent</span> = ({ data }) => {
+  <span class="function">console.log</span>(<span class="string">'Rendu de ExpensiveComponent'</span>);
+  <span class="keyword">return</span> &lt;Text&gt;{data}&lt;/Text&gt;;
+};
+
+<span class="comment">// Composant optimisé avec memo</span>
+<span class="keyword">const</span> OptimizedComponent = <span class="function">memo</span>(({ data }) => {
+  <span class="function">console.log</span>(<span class="string">'Rendu de OptimizedComponent'</span>);
+  <span class="keyword">return</span> &lt;Text&gt;{data}&lt;/Text&gt;;
+});
+
+<span class="comment">// Avec comparaison personnalisée</span>
+<span class="keyword">const</span> CustomOptimizedComponent = <span class="function">memo</span>(
+  ({ user }) => {
+    <span class="keyword">return</span> (
+      &lt;View&gt;
+        &lt;Text&gt;{user.name}&lt;/Text&gt;
+        &lt;Text&gt;{user.email}&lt;/Text&gt;
+      &lt;/View&gt;
+    );
+  },
+  (prevProps, nextProps) => {
+    <span class="comment">// Retourner true si les props sont égales (ne pas re-rendre)</span>
+    <span class="keyword">return</span> prevProps.user.id === nextProps.user.id;
+  }
+);
+                    </div>
+                </div>
+            </div>
+
+            <h3>8.2 FlatList Optimisations</h3>
+            <div class="example">
+                <div class="example-header">Exemple : FlatList optimisée</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">const</span> <span class="function">OptimizedList</span> = () => {
+  <span class="keyword">const</span> [data, setData] = <span class="function">useState</span>([]);
+
+  <span class="comment">// Mémoriser la fonction de rendu</span>
+  <span class="keyword">const</span> renderItem = <span class="function">useCallback</span>(({ item }) => (
+    &lt;MemoizedListItem item={item} />
+  ), []);
+
+  <span class="comment">// Mémoriser la fonction keyExtractor</span>
+  <span class="keyword">const</span> keyExtractor = <span class="function">useCallback</span>(
+    (item) => item.id.<span class="function">toString</span>(), 
+    []
+  );
+
+  <span class="comment">// Composant d'item mémorisé</span>
+  <span class="keyword">const</span> MemoizedListItem = <span class="function">memo</span>(({ item }) => (
+    &lt;View style={styles.item}&gt;
+      &lt;Text&gt;{item.title}&lt;/Text&gt;
+    &lt;/View&gt;
+  ));
+
+  <span class="keyword">return</span> (
+    &lt;FlatList
+      data={data}
+      renderItem={renderItem}
+      keyExtractor={keyExtractor}
+      <span class="comment">// Optimisations importantes</span>
+      removeClippedSubviews={<span class="string">true</span>}
+      maxToRenderPerBatch={<span class="string">10</span>}
+      updateCellsBatchingPeriod={<span class="string">50</span>}
+      initialNumToRender={<span class="string">10</span>}
+      windowSize={<span class="string">10</span>}
+    />
+  );
+};
+                    </div>
+                </div>
+            </div>
+
+            <h3>8.3 Image Optimization</h3>
+            <div class="example">
+                <div class="example-header">Exemple : Optimisation des images</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> FastImage <span class="keyword">from</span> <span class="string">'react-native-fast-image'</span>;
+
+<span class="comment">// Installation: npm install react-native-fast-image</span>
+
+<span class="keyword">const</span> <span class="function">OptimizedImage</span> = ({ uri }) => {
+  <span class="keyword">return</span> (
+    &lt;FastImage
+      style={{ width: <span class="string">200</span>, height: <span class="string">200</span> }}
+      source={{
+        uri: uri,
+        priority: FastImage.priority.high,
+        cache: FastImage.cacheControl.immutable,
+      }}
+      resizeMode={FastImage.resizeMode.cover}
+    />
+  );
+};
+
+<span class="comment">// Préchargement des images</span>
+<span class="keyword">const</span> <span class="function">preloadImages</span> = () => {
+  <span class="keyword">const</span> urls = [
+    <span class="string">'https://example.com/image1.jpg'</span>,
+    <span class="string">'https://example.com/image2.jpg'</span>,
+  ];
+
+  FastImage.<span class="function">preload</span>(
+    urls.<span class="function">map</span>(url => ({
+      uri: url,
+      priority: FastImage.priority.high,
+    }))
+  );
+};
+                    </div>
+                </div>
+            </div>
+
+            <h3>8.4 Debugging et Profiling</h3>
+            <div class="note">
+                <strong>🔍 Outils de Performance :</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>React DevTools:</strong> Profiler pour identifier les composants qui re-rendent</li>
+                    <li><strong>Flipper:</strong> Outil de débogage complet pour React Native</li>
+                    <li><strong>Performance Monitor:</strong> Dans le menu de dev (Cmd+D / Ctrl+M)</li>
+                    <li><strong>Why Did You Render:</strong> Bibliothèque pour traquer les re-renders inutiles</li>
+                </ul>
+            </div>
+
+            <div class="example">
+                <div class="example-header">Exemple : Performance Monitor personnalisé</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">const</span> <span class="function">usePerformance</span> = (componentName) => {
+  <span class="function">useEffect</span>(() => {
+    <span class="keyword">const</span> startTime = <span class="function">Date.now</span>();
+    
+    <span class="keyword">return</span> () => {
+      <span class="keyword">const</span> endTime = <span class="function">Date.now</span>();
+      <span class="function">console.log</span>(
+        <span class="string">`${componentName} mounted for ${endTime - startTime}ms`</span>
+      );
+    };
+  }, [componentName]);
+};
+
+<span class="keyword">const</span> <span class="function">MonitoredComponent</span> = () => {
+  <span class="function">usePerformance</span>(<span class="string">'MonitoredComponent'</span>);
+  
+  <span class="keyword">return</span> &lt;View&gt;&lt;Text&gt;Composant surveillé&lt;/Text&gt;&lt;/View&gt;;
+};
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="patterns">
+            <h2>9. Bonnes Pratiques et Patterns</h2>
+
+            <h3>9.1 Structure de Projet Recommandée</h3>
+            <div class="code-block">
+my-app/
+├── src/
+│   ├── components/        <span class="comment">// Composants réutilisables</span>
+│   │   ├── common/
+│   │   │   ├── Button.js
+│   │   │   ├── Input.js
+│   │   │   └── Card.js
+│   │   └── specific/
+│   ├── screens/          <span class="comment">// Écrans de l'app</span>
+│   │   ├── Home/
+│   │   │   ├── HomeScreen.js
+│   │   │   └── styles.js
+│   │   └── Profile/
+│   ├── navigation/       <span class="comment">// Configuration navigation</span>
+│   │   └── AppNavigator.js
+│   ├── services/         <span class="comment">// API et services externes</span>
+│   │   ├── api.js
+│   │   └── storage.js
+│   ├── context/          <span class="comment">// Context API</span>
+│   │   ├── AuthContext.js
+│   │   └── ThemeContext.js
+│   ├── hooks/            <span class="comment">// Hooks personnalisés</span>
+│   │   ├── useAuth.js
+│   │   └── useApi.js
+│   ├── utils/            <span class="comment">// Fonctions utilitaires</span>
+│   │   ├── helpers.js
+│   │   └── validators.js
+│   ├── constants/        <span class="comment">// Constantes globales</span>
+│   │   ├── colors.js
+│   │   └── sizes.js
+│   └── assets/           <span class="comment">// Images, fonts, etc.</span>
+│       ├── images/
+│       └── fonts/
+├── App.js
+└── package.json
+            </div>
+
+            <h3>9.2 Custom Hooks</h3>
+            <div class="example">
+                <div class="example-header">Exemple : Hooks personnalisés utiles</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="comment">// Hook pour fetch de données</span>
+<span class="keyword">const</span> <span class="function">useFetch</span> = (url) => {
+  <span class="keyword">const</span> [data, setData] = <span class="function">useState</span>(<span class="string">null</span>);
+  <span class="keyword">const</span> [loading, setLoading] = <span class="function">useState</span>(<span class="string">true</span>);
+  <span class="keyword">const</span> [error, setError] = <span class="function">useState</span>(<span class="string">null</span>);
+
+  <span class="function">useEffect</span>(() => {
+    <span class="keyword">const</span> <span class="function">fetchData</span> = <span class="keyword">async</span> () => {
+      <span class="keyword">try</span> {
+        <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function">fetch</span>(url);
+        <span class="keyword">const</span> json = <span class="keyword">await</span> response.<span class="function">json</span>();
+        <span class="function">setData</span>(json);
+      } <span class="keyword">catch</span> (err) {
+        <span class="function">setError</span>(err);
+      } <span class="keyword">finally</span> {
+        <span class="function">setLoading</span>(<span class="string">false</span>);
+      }
+    };
+
+    <span class="function">fetchData</span>();
+  }, [url]);
+
+  <span class="keyword">return</span> { data, loading, error };
+};
+
+<span class="comment">// Hook pour debounce</span>
+<span class="keyword">const</span> <span class="function">useDebounce</span> = (value, delay) => {
+  <span class="keyword">const</span> [debouncedValue, setDebouncedValue] = <span class="function">useState</span>(value);
+
+  <span class="function">useEffect</span>(() => {
+    <span class="keyword">const</span> handler = <span class="function">setTimeout</span>(() => {
+      <span class="function">setDebouncedValue</span>(value);
+    }, delay);
+
+    <span class="keyword">return</span> () => {
+      <span class="function">clearTimeout</span>(handler);
+    };
+  }, [value, delay]);
+
+  <span class="keyword">return</span> debouncedValue;
+};
+
+<span class="comment">// Hook pour le clavier</span>
+<span class="keyword">const</span> <span class="function">useKeyboard</span> = () => {
+  <span class="keyword">const</span> [keyboardHeight, setKeyboardHeight] = <span class="function">useState</span>(<span class="string">0</span>);
+
+  <span class="function">useEffect</span>(() => {
+    <span class="keyword">const</span> keyboardWillShow = Keyboard.<span class="function">addListener</span>(
+      <span class="string">'keyboardWillShow'</span>,
+      (e) => <span class="function">setKeyboardHeight</span>(e.endCoordinates.height)
+    );
+    <span class="keyword">const</span> keyboardWillHide = Keyboard.<span class="function">addListener</span>(
+      <span class="string">'keyboardWillHide'</span>,
+      () => <span class="function">setKeyboardHeight</span>(<span class="string">0</span>)
+    );
+
+    <span class="keyword">return</span> () => {
+      keyboardWillShow.<span class="function">remove</span>();
+      keyboardWillHide.<span class="function">remove</span>();
+    };
+  }, []);
+
+  <span class="keyword">return</span> keyboardHeight;
+};
+
+<span class="comment">// Utilisation des hooks</span>
+<span class="keyword">const</span> <span class="function">MyComponent</span> = () => {
+  <span class="keyword">const</span> { data, loading } = <span class="function">useFetch</span>(<span class="string">'https://api.example.com/data'</span>);
+  <span class="keyword">const</span> [searchTerm, setSearchTerm] = <span class="function">useState</span>(<span class="string">''</span>);
+  <span class="keyword">const</span> debouncedSearch = <span class="function">useDebounce</span>(searchTerm, <span class="string">500</span>);
+  <span class="keyword">const</span> keyboardHeight = <span class="function">useKeyboard</span>();
+
+  <span class="function">useEffect</span>(() => {
+    <span class="keyword">if</span> (debouncedSearch) {
+      <span class="function">console.log</span>(<span class="string">'Recherche:'</span>, debouncedSearch);
+    }
+  }, [debouncedSearch]);
+
+  <span class="keyword">return</span> (
+    &lt;View style={{ marginBottom: keyboardHeight }}&gt;
+      &lt;TextInput 
+        value={searchTerm}
+        onChangeText={setSearchTerm}
+        placeholder=<span class="string">"Rechercher..."</span>
+      />
+      {loading ? &lt;ActivityIndicator /> : &lt;Text&gt;{<span class="function">JSON.stringify</span>(data)}&lt;/Text&gt;}
+    &lt;/View&gt;
+  );
+};
+                    </div>
+                </div>
+            </div>
+
+            <h3>9.3 Gestion d'État Globale</h3>
+            <div class="example">
+                <div class="example-header">Exemple : Context + Reducer Pattern</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> React, { createContext, useContext, useReducer } <span class="keyword">from</span> <span class="string">'react'</span>;
+
+<span class="comment">// Actions</span>
+<span class="keyword">const</span> ACTIONS = {
+  LOGIN: <span class="string">'LOGIN'</span>,
+  LOGOUT: <span class="string">'LOGOUT'</span>,
+  UPDATE_PROFILE: <span class="string">'UPDATE_PROFILE'</span>,
+};
+
+<span class="comment">// Reducer</span>
+<span class="keyword">const</span> <span class="function">authReducer</span> = (state, action) => {
+  <span class="keyword">switch</span> (action.type) {
+    <span class="keyword">case</span> ACTIONS.LOGIN:
+      <span class="keyword">return</span> {
+        ...state,
+        isAuthenticated: <span class="string">true</span>,
+        user: action.payload,
+      };
+    <span class="keyword">case</span> ACTIONS.LOGOUT:
+      <span class="keyword">return</span> {
+        ...state,
+        isAuthenticated: <span class="string">false</span>,
+        user: <span class="string">null</span>,
+      };
+    <span class="keyword">case</span> ACTIONS.UPDATE_PROFILE:
+      <span class="keyword">return</span> {
+        ...state,
+        user: { ...state.user, ...action.payload },
+      };
+    <span class="keyword">default</span>:
+      <span class="keyword">return</span> state;
+  }
+};
+
+<span class="comment">// État initial</span>
+<span class="keyword">const</span> initialState = {
+  isAuthenticated: <span class="string">false</span>,
+  user: <span class="string">null</span>,
+};
+
+<span class="comment">// Context</span>
+<span class="keyword">const</span> AuthContext = <span class="function">createContext</span>();
+
+<span class="comment">// Provider</span>
+<span class="keyword">export const</span> <span class="function">AuthProvider</span> = ({ children }) => {
+  <span class="keyword">const</span> [state, dispatch] = <span class="function">useReducer</span>(authReducer, initialState);
+
+  <span class="keyword">const</span> <span class="function">login</span> = <span class="keyword">async</span> (email, password) => {
+    <span class="keyword">try</span> {
+      <span class="comment">// Appel API de connexion</span>
+      <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'https://api.example.com/login'</span>, {
+        method: <span class="string">'POST'</span>,
+        body: <span class="function">JSON.stringify</span>({ email, password }),
+      });
+      <span class="keyword">const</span> user = <span class="keyword">await</span> response.<span class="function">json</span>();
+      
+      <span class="function">dispatch</span>({ type: ACTIONS.LOGIN, payload: user });
+      <span class="keyword">await</span> AsyncStorage.<span class="function">setItem</span>(<span class="string">'@user_token'</span>, user.token);
+    } <span class="keyword">catch</span> (error) {
+      <span class="function">console.error</span>(<span class="string">'Erreur de connexion:'</span>, error);
+    }
+  };
+
+  <span class="keyword">const</span> <span class="function">logout</span> = <span class="keyword">async</span> () => {
+    <span class="function">dispatch</span>({ type: ACTIONS.LOGOUT });
+    <span class="keyword">await</span> AsyncStorage.<span class="function">removeItem</span>(<span class="string">'@user_token'</span>);
+  };
+
+  <span class="keyword">const</span> <span class="function">updateProfile</span> = (data) => {
+    <span class="function">dispatch</span>({ type: ACTIONS.UPDATE_PROFILE, payload: data });
+  };
+
+  <span class="keyword">return</span> (
+    &lt;AuthContext.Provider value={{ ...state, login, logout, updateProfile }}&gt;
+      {children}
+    &lt;/AuthContext.Provider&gt;
+  );
+};
+
+<span class="comment">// Hook personnalisé</span>
+<span class="keyword">export const</span> <span class="function">useAuth</span> = () => {
+  <span class="keyword">const</span> context = <span class="function">useContext</span>(AuthContext);
+  <span class="keyword">if</span> (!context) {
+    <span class="keyword">throw new</span> <span class="function">Error</span>(<span class="string">'useAuth must be used within AuthProvider'</span>);
+  }
+  <span class="keyword">return</span> context;
+};
+
+<span class="comment">// Utilisation dans un composant</span>
+<span class="keyword">const</span> <span class="function">LoginScreen</span> = () => {
+  <span class="keyword">const</span> { login, isAuthenticated } = <span class="function">useAuth</span>();
+  <span class="keyword">const</span> [email, setEmail] = <span class="function">useState</span>(<span class="string">''</span>);
+  <span class="keyword">const</span> [password, setPassword] = <span class="function">useState</span>(<span class="string">''</span>);
+
+  <span class="keyword">const</span> <span class="function">handleLogin</span> = () => {
+    <span class="function">login</span>(email, password);
+  };
+
+  <span class="keyword">return</span> (
+    &lt;View&gt;
+      &lt;TextInput value={email} onChangeText={setEmail} />
+      &lt;TextInput value={password} onChangeText={setPassword} secureTextEntry />
+      &lt;Button title=<span class="string">"Connexion"</span> onPress={handleLogin} />
+    &lt;/View&gt;
+  );
+};
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="advanced-components">
+            <h2>10. Composants Avancés</h2>
+
+            <h3>10.1 Modal</h3>
+            <div class="example">
+                <div class="example-header">Exemple : Modal personnalisé</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> { Modal } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> <span class="function">CustomModal</span> = ({ visible, onClose, title, children }) => {
+  <span class="keyword">return</span> (
+    &lt;Modal
+      animationType=<span class="string">"slide"</span>
+      transparent={<span class="string">true</span>}
+      visible={visible}
+      onRequestClose={onClose}
+    &gt;
+      &lt;View style={styles.modalOverlay}&gt;
+        &lt;View style={styles.modalContent}&gt;
+          &lt;View style={styles.modalHeader}&gt;
+            &lt;Text style={styles.modalTitle}&gt;{title}&lt;/Text&gt;
+            &lt;TouchableOpacity onPress={onClose}&gt;
+              &lt;Text style={styles.closeButton}&gt;✕&lt;/Text&gt;
+            &lt;/TouchableOpacity&gt;
+          &lt;/View&gt;
+          &lt;View style={styles.modalBody}&gt;
+            {children}
+          &lt;/View&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+    &lt;/Modal&gt;
+  );
+};
+
+<span class="keyword">const</span> <span class="function">ModalExample</span> = () => {
+  <span class="keyword">const</span> [modalVisible, setModalVisible] = <span class="function">useState</span>(<span class="string">false</span>);
+
+  <span class="keyword">return</span> (
+    &lt;View&gt;
+      &lt;TouchableOpacity onPress={() => <span class="function">setModalVisible</span>(<span class="string">true</span>)}&gt;
+        &lt;Text&gt;Ouvrir Modal&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      &lt;CustomModal
+        visible={modalVisible}
+        onClose={() => <span class="function">setModalVisible</span>(<span class="string">false</span>)}
+        title=<span class="string">"Mon Modal"</span>
+      &gt;
+        &lt;Text&gt;Contenu du modal&lt;/Text&gt;
+        &lt;Button title=<span class="string">"Fermer"</span> onPress={() => <span class="function">setModalVisible</span>(<span class="string">false</span>)} />
+      &lt;/CustomModal&gt;
+    &lt;/View&gt;
+  );
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({
+  modalOverlay: {
+    flex: <span class="string">1</span>,
+    backgroundColor: <span class="string">'rgba(0, 0, 0, 0.5)'</span>,
+    justifyContent: <span class="string">'center'</span>,
+    alignItems: <span class="string">'center'</span>,
+  },
+  modalContent: {
+    backgroundColor: <span class="string">'white'</span>,
+    borderRadius: <span class="string">20</span>,
+    width: <span class="string">'90%'</span>,
+    maxHeight: <span class="string">'80%'</span>,
+  },
+  modalHeader: {
+    flexDirection: <span class="string">'row'</span>,
+    justifyContent: <span class="string">'space-between'</span>,
+    alignItems: <span class="string">'center'</span>,
+    padding: <span class="string">20</span>,
+    borderBottomWidth: <span class="string">1</span>,
+    borderBottomColor: <span class="string">'#eee'</span>,
+  },
+  modalTitle: {
+    fontSize: <span class="string">20</span>,
+    fontWeight: <span class="string">'bold'</span>,
+  },
+  closeButton: {
+    fontSize: <span class="string">24</span>,
+    color: <span class="string">'#666'</span>,
+  },
+  modalBody: {
+    padding: <span class="string">20</span>,
+  },
+});
+                    </div>
+                </div>
+            </div>
+
+            <h3>10.2 Animated</h3>
+            <div class="example">
+                <div class="example-header">Exemple : Animations</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> { Animated } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> <span class="function">AnimationExample</span> = () => {
+  <span class="keyword">const</span> fadeAnim = <span class="function">useRef</span>(<span class="keyword">new</span> Animated.<span class="function">Value</span>(<span class="string">0</span>)).<span class="function">current</span>;
+  <span class="keyword">const</span> slideAnim = <span class="function">useRef</span>(<span class="keyword">new</span> Animated.<span class="function">Value</span>(-<span class="string">100</span>)).<span class="function">current</span>;
+  <span class="keyword">const</span> scaleAnim = <span class="function">useRef</span>(<span class="keyword">new</span> Animated.<span class="function">Value</span>(<span class="string">1</span>)).<span class="function">current</span>;
+
+  <span class="comment">// Animation de fade in</span>
+  <span class="keyword">const</span> <span class="function">fadeIn</span> = () => {
+    Animated.<span class="function">timing</span>(fadeAnim, {
+      toValue: <span class="string">1</span>,
+      duration: <span class="string">1000</span>,
+      useNativeDriver: <span class="string">true</span>,
+    }).<span class="function">start</span>();
+  };
+
+  <span class="comment">// Animation de slide</span>
+  <span class="keyword">const</span> <span class="function">slideIn</span> = () => {
+    Animated.<span class="function">spring</span>(slideAnim, {
+      toValue: <span class="string">0</span>,
+      friction: <span class="string">8</span>,
+      tension: <span class="string">40</span>,
+      useNativeDriver: <span class="string">true</span>,
+    }).<span class="function">start</span>();
+  };
+
+  <span class="comment">// Animation de pulse</span>
+  <span class="keyword">const</span> <span class="function">pulse</span> = () => {
+    Animated.<span class="function">sequence</span>([
+      Animated.<span class="function">timing</span>(scaleAnim, {
+        toValue: <span class="string">1.2</span>,
+        duration: <span class="string">200</span>,
+        useNativeDriver: <span class="string">true</span>,
+      }),
+      Animated.<span class="function">timing</span>(scaleAnim, {
+        toValue: <span class="string">1</span>,
+        duration: <span class="string">200</span>,
+        useNativeDriver: <span class="string">true</span>,
+      }),
+    ]).<span class="function">start</span>();
+  };
+
+  <span class="comment">// Animation en boucle</span>
+  <span class="function">useEffect</span>(() => {
+    Animated.<span class="function">loop</span>(
+      Animated.<span class="function">sequence</span>([
+        Animated.<span class="function">timing</span>(scaleAnim, {
+          toValue: <span class="string">1.1</span>,
+          duration: <span class="string">1000</span>,
+          useNativeDriver: <span class="string">true</span>,
+        }),
+        Animated.<span class="function">timing</span>(scaleAnim, {
+          toValue: <span class="string">1</span>,
+          duration: <span class="string">1000</span>,
+          useNativeDriver: <span class="string">true</span>,
+        }),
+      ])
+    ).<span class="function">start</span>();
+  }, []);
+
+  <span class="keyword">return</span> (
+    &lt;View style={styles.container}&gt;
+      <span class="comment">{/* Fade animation */}</span>
+      &lt;Animated.View style={{ opacity: fadeAnim }}&gt;
+        &lt;Text&gt;Fade In Text&lt;/Text&gt;
+      &lt;/Animated.View&gt;
+
+      <span class="comment">{/* Slide animation */}</span>
+      &lt;Animated.View 
+        style={{
+          transform: [{ translateX: slideAnim }]
+        }}
+      &gt;
+        &lt;Text&gt;Slide In Text&lt;/Text&gt;
+      &lt;/Animated.View&gt;
+
+      <span class="comment">{/* Scale animation */}</span>
+      &lt;Animated.View 
+        style={{
+          transform: [{ scale: scaleAnim }]
+        }}
+      &gt;
+        &lt;View style={styles.box} />
+      &lt;/Animated.View&gt;
+
+      &lt;Button title=<span class="string">"Fade In"</span> onPress={fadeIn} />
+      &lt;Button title=<span class="string">"Slide In"</span> onPress={slideIn} />
+      &lt;Button title=<span class="string">"Pulse"</span> onPress={pulse} />
+    &lt;/View&gt;
+  );
+};
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📚 Ressources Supplémentaires</h2>
+
+            <h3>Documentation Officielle</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li><strong>React Native:</strong> https://reactnative.dev/</li>
+                <li><strong>React Navigation:</strong> https://reactnavigation.org/</li>
+                <li><strong>Expo:</strong> https://docs.expo.dev/</li>
+            </ul>
+
+            <h3>Bibliothèques Populaires</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bibliothèque</th>
+                        <th>Usage</th>
+                        <th>Installation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>React Native Paper</td>
+                        <td>UI Components Material Design</td>
+                        <td>npm install react-native-paper</td>
+                    </tr>
+                    <tr>
+                        <td>React Native Vector Icons</td>
+                        <td>Icônes</td>
+                        <td>npm install react-native-vector-icons</td>
+                    </tr>
+                    <tr>
+                        <td>React Native Gesture Handler</td>
+                        <td>Gestion des gestes</td>
+                        <td>npm install react-native-gesture-handler</td>
+                    </tr>
+                    <tr>
+                        <td>React Native Reanimated</td>
+                        <td>Animations performantes</td>
+                        <td>npm install react-native-reanimated</td>
+                    </tr>
+                    <tr>
+                        <td>Redux Toolkit</td>
+                        <td>Gestion d'état globale</td>
+                        <td>npm install @reduxjs/toolkit react-redux</td>
+                    </tr>
+                    <tr>
+                        <td>React Query</td>
+                        <td>Gestion des requêtes serveur</td>
+                        <td>npm install @tanstack/react-query</td>
+                    </tr>
+                    <tr>
+                        <td>Formik</td>
+                        <td>Gestion des formulaires</td>
+                        <td>npm install formik</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Commandes Utiles</h3>
+            <div class="code-block">
+<span class="comment"># Créer un nouveau projet</span>
+npx react-native init MyApp
+
+<span class="comment"># Lancer sur iOS</span>
+npx react-native run-ios
+
+<span class="comment"># Lancer sur Android</span>
+npx react-native run-android
+
+<span class="comment"># Démarrer le Metro bundler</span>
+npx react-native start
+
+<span class="comment"># Nettoyer le cache</span>
+npx react-native start --reset-cache
+
+<span class="comment"># Build de production iOS</span>
+cd ios && xcodebuild -workspace MyApp.xcworkspace -scheme MyApp -configuration Release
+
+<span class="comment"># Build de production Android</span>
+cd android && ./gradlew assembleRelease
+            </div>
+        </div>
+
+        <div class="section" id="advanced-patterns">
+            <h2>11. Patterns Avancés et Techniques</h2>
+
+            <h3>11.1 Higher Order Components (HOC)</h3>
+            <div class="example">
+                <div class="example-header">Exemple : HOC pour l'authentification</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="comment">// HOC withAuth</span>
+<span class="keyword">const</span> <span class="function">withAuth</span> = (WrappedComponent) => {
+  <span class="keyword">return</span> (props) => {
+    <span class="keyword">const</span> { isAuthenticated } = <span class="function">useAuth</span>();
+    <span class="keyword">const</span> navigation = <span class="function">useNavigation</span>();
+
+    <span class="function">useEffect</span>(() => {
+      <span class="keyword">if</span> (!isAuthenticated) {
+        navigation.<span class="function">navigate</span>(<span class="string">'Login'</span>);
+      }
+    }, [isAuthenticated]);
+
+    <span class="keyword">if</span> (!isAuthenticated) {
+      <span class="keyword">return</span> (
+        &lt;View style={styles.centered}&gt;
+          &lt;ActivityIndicator />
+        &lt;/View&gt;
+      );
+    }
+
+    <span class="keyword">return</span> &lt;WrappedComponent {...props} />;
+  };
+};
+
+<span class="comment">// Utilisation</span>
+<span class="keyword">const</span> <span class="function">ProfileScreen</span> = () => {
+  <span class="keyword">return</span> (
+    &lt;View&gt;
+      &lt;Text&gt;Profil privé&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+};
+
+<span class="keyword">export default</span> <span class="function">withAuth</span>(ProfileScreen);
+                    </div>
+                </div>
+            </div>
+
+            <h3>11.2 Render Props Pattern</h3>
+            <div class="example">
+                <div class="example-header">Exemple : Composant avec Render Props</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">const</span> <span class="function">DataFetcher</span> = ({ url, render }) => {
+  <span class="keyword">const</span> [data, setData] = <span class="function">useState</span>(<span class="string">null</span>);
+  <span class="keyword">const</span> [loading, setLoading] = <span class="function">useState</span>(<span class="string">true</span>);
+  <span class="keyword">const</span> [error, setError] = <span class="function">useState</span>(<span class="string">null</span>);
+
+  <span class="function">useEffect</span>(() => {
+    <span class="function">fetch</span>(url)
+      .<span class="function">then</span>(res => res.<span class="function">json</span>())
+      .<span class="function">then</span>(data => {
+        <span class="function">setData</span>(data);
+        <span class="function">setLoading</span>(<span class="string">false</span>);
+      })
+      .<span class="function">catch</span>(err => {
+        <span class="function">setError</span>(err);
+        <span class="function">setLoading</span>(<span class="string">false</span>);
+      });
+  }, [url]);
+
+  <span class="keyword">return</span> <span class="function">render</span>({ data, loading, error });
+};
+
+<span class="comment">// Utilisation</span>
+<span class="keyword">const</span> <span class="function">App</span> = () => (
+  &lt;DataFetcher
+    url=<span class="string">"https://api.example.com/users"</span>
+    render={({ data, loading, error }) => {
+      <span class="keyword">if</span> (loading) <span class="keyword">return</span> &lt;ActivityIndicator />;
+      <span class="keyword">if</span> (error) <span class="keyword">return</span> &lt;Text&gt;Erreur: {error.message}&lt;/Text&gt;;
+      <span class="keyword">return</span> (
+        &lt;FlatList
+          data={data}
+          renderItem={({ item }) => &lt;Text&gt;{item.name}&lt;/Text&gt;}
+        />
+      );
+    }}
+  />
+);
+                    </div>
+                </div>
+            </div>
+
+            <h3>11.3 Compound Components Pattern</h3>
+            <div class="example">
+                <div class="example-header">Exemple : Tabs composés</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">const</span> TabsContext = <span class="function">createContext</span>();
+
+<span class="keyword">const</span> <span class="function">Tabs</span> = ({ children, defaultTab }) => {
+  <span class="keyword">const</span> [activeTab, setActiveTab] = <span class="function">useState</span>(defaultTab);
+
+  <span class="keyword">return</span> (
+    &lt;TabsContext.Provider value={{ activeTab, setActiveTab }}&gt;
+      &lt;View style={styles.tabsContainer}&gt;
+        {children}
+      &lt;/View&gt;
+    &lt;/TabsContext.Provider&gt;
+  );
+};
+
+<span class="keyword">const</span> <span class="function">TabList</span> = ({ children }) => (
+  &lt;View style={styles.tabList}&gt;
+    {children}
+  &lt;/View&gt;
+);
+
+<span class="keyword">const</span> <span class="function">Tab</span> = ({ id, children }) => {
+  <span class="keyword">const</span> { activeTab, setActiveTab } = <span class="function">useContext</span>(TabsContext);
+  <span class="keyword">const</span> isActive = activeTab === id;
+
+  <span class="keyword">return</span> (
+    &lt;TouchableOpacity
+      style={[styles.tab, isActive && styles.activeTab]}
+      onPress={() => <span class="function">setActiveTab</span>(id)}
+    &gt;
+      &lt;Text style={[styles.tabText, isActive && styles.activeTabText]}&gt;
+        {children}
+      &lt;/Text&gt;
+    &lt;/TouchableOpacity&gt;
+  );
+};
+
+<span class="keyword">const</span> <span class="function">TabPanel</span> = ({ id, children }) => {
+  <span class="keyword">const</span> { activeTab } = <span class="function">useContext</span>(TabsContext);
+  <span class="keyword">if</span> (activeTab !== id) <span class="keyword">return null</span>;
+
+  <span class="keyword">return</span> &lt;View style={styles.tabPanel}&gt;{children}&lt;/View&gt;;
+};
+
+<span class="comment">// Exporter comme composés</span>
+Tabs.TabList = TabList;
+Tabs.Tab = Tab;
+Tabs.TabPanel = TabPanel;
+
+<span class="comment">// Utilisation</span>
+<span class="keyword">const</span> <span class="function">App</span> = () => (
+  &lt;Tabs defaultTab=<span class="string">"home"</span>&gt;
+    &lt;Tabs.TabList&gt;
+      &lt;Tabs.Tab id=<span class="string">"home"</span>&gt;Accueil&lt;/Tabs.Tab&gt;
+      &lt;Tabs.Tab id=<span class="string">"profile"</span>&gt;Profil&lt;/Tabs.Tab&gt;
+      &lt;Tabs.Tab id=<span class="string">"settings"</span>&gt;Paramètres&lt;/Tabs.Tab&gt;
+    &lt;/Tabs.TabList&gt;
+
+    &lt;Tabs.TabPanel id=<span class="string">"home"</span>&gt;
+      &lt;Text&gt;Contenu Accueil&lt;/Text&gt;
+    &lt;/Tabs.TabPanel&gt;
+
+    &lt;Tabs.TabPanel id=<span class="string">"profile"</span>&gt;
+      &lt;Text&gt;Contenu Profil&lt;/Text&gt;
+    &lt;/Tabs.TabPanel&gt;
+
+    &lt;Tabs.TabPanel id=<span class="string">"settings"</span>&gt;
+      &lt;Text&gt;Contenu Paramètres&lt;/Text&gt;
+    &lt;/Tabs.TabPanel&gt;
+  &lt;/Tabs&gt;
+);
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="testing">
+            <h2>12. Tests et Qualité du Code</h2>
+
+            <h3>12.1 Tests Unitaires avec Jest</h3>
+            <div class="example">
+                <div class="example-header">Exemple : Tests de composants</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> React <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { render, fireEvent } <span class="keyword">from</span> <span class="string">'@testing-library/react-native'</span>;
+<span class="keyword">import</span> Counter <span class="keyword">from</span> <span class="string">'./Counter'</span>;
+
+<span class="function">describe</span>(<span class="string">'Counter Component'</span>, () => {
+  <span class="function">it</span>(<span class="string">'renders correctly'</span>, () => {
+    <span class="keyword">const</span> { getByText } = <span class="function">render</span>(&lt;Counter />);
+    <span class="function">expect</span>(<span class="function">getByText</span>(<span class="string">'Compteur: 0'</span>)).<span class="function">toBeTruthy</span>();
+  });
+
+  <span class="function">it</span>(<span class="string">'increments counter'</span>, () => {
+    <span class="keyword">const</span> { getByText } = <span class="function">render</span>(&lt;Counter />);
+    <span class="keyword">const</span> button = <span class="function">getByText</span>(<span class="string">'Incrémenter'</span>);
+    
+    <span class="function">fireEvent.press</span>(button);
+    
+    <span class="function">expect</span>(<span class="function">getByText</span>(<span class="string">'Compteur: 1'</span>)).<span class="function">toBeTruthy</span>();
+  });
+
+  <span class="function">it</span>(<span class="string">'decrements counter'</span>, () => {
+    <span class="keyword">const</span> { getByText } = <span class="function">render</span>(&lt;Counter />);
+    <span class="keyword">const</span> incButton = <span class="function">getByText</span>(<span class="string">'Incrémenter'</span>);
+    <span class="keyword">const</span> decButton = <span class="function">getByText</span>(<span class="string">'Décrémenter'</span>);
+    
+    <span class="function">fireEvent.press</span>(incButton);
+    <span class="function">fireEvent.press</span>(decButton);
+    
+    <span class="function">expect</span>(<span class="function">getByText</span>(<span class="string">'Compteur: 0'</span>)).<span class="function">toBeTruthy</span>();
+  });
+});
+
+<span class="comment">// Test de hook personnalisé</span>
+<span class="keyword">import</span> { renderHook, act } <span class="keyword">from</span> <span class="string">'@testing-library/react-hooks'</span>;
+<span class="keyword">import</span> { useFetch } <span class="keyword">from</span> <span class="string">'./useFetch'</span>;
+
+<span class="function">describe</span>(<span class="string">'useFetch Hook'</span>, () => {
+  <span class="function">it</span>(<span class="string">'fetches data successfully'</span>, <span class="keyword">async</span> () => {
+    <span class="keyword">const</span> { result, waitForNextUpdate } = <span class="function">renderHook</span>(() =>
+      <span class="function">useFetch</span>(<span class="string">'https://api.example.com/data'</span>)
+    );
+
+    <span class="function">expect</span>(result.current.loading).<span class="function">toBe</span>(<span class="string">true</span>);
+
+    <span class="keyword">await</span> <span class="function">waitForNextUpdate</span>();
+
+    <span class="function">expect</span>(result.current.loading).<span class="function">toBe</span>(<span class="string">false</span>);
+    <span class="function">expect</span>(result.current.data).<span class="function">toBeDefined</span>();
+  });
+});
+                    </div>
+                </div>
+            </div>
+
+            <h3>12.2 ESLint et Prettier</h3>
+            <div class="code-block">
+<span class="comment"># Installation</span>
+npm install --save-dev eslint prettier eslint-config-prettier eslint-plugin-prettier
+
+<span class="comment"># .eslintrc.js</span>
+module.exports = {
+  root: true,
+  extends: [
+    '@react-native-community',
+    'prettier',
+  ],
+  rules: {
+    'prettier/prettier': 'error',
+    'no-console': 'warn',
+    'react-hooks/exhaustive-deps': 'warn',
+  },
+};
+
+<span class="comment"># .prettierrc.js</span>
+module.exports = {
+  semi: true,
+  trailingComma: 'es5',
+  singleQuote: true,
+  printWidth: 80,
+  tabWidth: 2,
+};
+            </div>
+        </div>
+
+        <div class="section" id="security">
+            <h2>13. Sécurité</h2>
+
+            <h3>13.1 Stockage Sécurisé</h3>
+            <div class="example">
+                <div class="example-header">Exemple : react-native-keychain</div>
+                <div class="example-content">
+                    <div class="code-block">
+<span class="keyword">import</span> * as Keychain <span class="keyword">from</span> <span class="string">'react-native-keychain'</span>;
+
+<span class="comment">// Installation: npm install react-native-keychain</span>
+
+<span class="keyword">const</span> <span class="function">SecureStorage</span> = () => {
+  <span class="comment">// Sauvegarder des credentials</span>
+  <span class="keyword">const</span> <span class="function">saveCredentials</span> = <span class="keyword">async</span> (username, password) => {
+    <span class="keyword">try</span> {
+      <span class="keyword">await</span> Keychain.<span class="function">setGenericPassword</span>(username, password);
+      <span class="function">console.log</span>(<span class="string">'Credentials saved!'</span>);
+    } <span class="keyword">catch</span> (error) {
+      <span class="function">console.error</span>(<span class="string">'Error saving credentials'</span>, error);
+    }
+  };
+
+  <span class="comment">// Récupérer des credentials</span>
+  <span class="keyword">const</span> <span class="function">getCredentials</span> = <span class="keyword">async</span> () => {
+    <span class="keyword">try</span> {
+      <span class="keyword">const</span> credentials = <span class="keyword">await</span> Keychain.<span class="function">getGenericPassword</span>();
+      <span class="keyword">if</span> (credentials) {
+        <span class="keyword">return</span> {
+          username: credentials.username,
+          password: credentials.password,
+        };
+      }
+    } <span class="keyword">catch</span> (error) {
+      <span class="function">console.error</span>(<span class="string">'Error getting credentials'</span>, error);
+    }
+  };
+
+  <span class="comment">// Supprimer des credentials</span>
+  <span class="keyword">const</span> <span class="function">deleteCredentials</span> = <span class="keyword">async</span> () => {
+    <span class="keyword">try</span> {
+      <span class="keyword">await</span> Keychain.<span class="function">resetGenericPassword</span>();
+      <span class="function">console.log</span>(<span class="string">'Credentials deleted!'</span>);
+    } <span class="keyword">catch</span> (error) {
+      <span class="function">console.error</span>(<span class="string">'Error deleting credentials'</span>, error);
+    }
+  };
+
+  <span class="keyword">return</span> { saveCredentials, getCredentials, deleteCredentials };
+};
+                    </div>
+                </div>
+            </div>
+
+            <h3>13.2 Bonnes Pratiques de Sécurité</h3>
+            <div class="warning">
+                <strong>⚠️ Points de Sécurité Importants :</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Ne jamais stocker de tokens ou mots de passe en clair dans AsyncStorage</li>
+                    <li>Utiliser HTTPS pour toutes les communications réseau</li>
+                    <li>Valider toutes les entrées utilisateur côté client ET serveur</li>
+                    <li>Utiliser des bibliothèques comme react-native-keychain pour les données sensibles</li>
+                    <li>Ne jamais commit de clés API dans le code source</li>
+                    <li>Utiliser des variables d'environnement pour les secrets</li>
+                    <li>Activer la protection ProGuard/R8 pour Android</li>
+                    <li>Utiliser App Transport Security (ATS) pour iOS</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="deployment">
+            <h2>14. Déploiement</h2>
+
+            <h3>14.1 Build iOS</h3>
+            <div class="code-block">
+<span class="comment"># 1. Configurer Xcode</span>
+open ios/MyApp.xcworkspace
+
+<span class="comment"># 2. Sélectionner Generic iOS Device</span>
+
+<span class="comment"># 3. Product > Archive</span>
+
+<span class="comment"># 4. Distribuer via App Store Connect</span>
+
+<span class="comment"># Ou via ligne de commande</span>
+cd ios
+xcodebuild -workspace MyApp.xcworkspace \
+  -scheme MyApp \
+  -configuration Release \
+  -archivePath build/MyApp.xcarchive \
+  archive
+            </div>
+
+            <h3>14.2 Build Android</h3>
+            <div class="code-block">
+<span class="comment"># 1. Générer une clé de signature</span>
+keytool -genkeypair -v -storetype PKCS12 \
+  -keystore my-release-key.keystore \
+  -alias my-key-alias \
+  -keyalg RSA -keysize 2048 -validity 10000
+
+<span class="comment"># 2. Configurer gradle.properties</span>
+MYAPP_RELEASE_STORE_FILE=my-release-key.keystore
+MYAPP_RELEASE_KEY_ALIAS=my-key-alias
+MYAPP_RELEASE_STORE_PASSWORD=*****
+MYAPP_RELEASE_KEY_PASSWORD=*****
+
+<span class="comment"># 3. Build AAB pour Play Store</span>
+cd android
+./gradlew bundleRelease
+
+<span class="comment"># 4. Build APK</span>
+./gradlew assembleRelease
+
+<span class="comment"># Les fichiers sont dans:</span>
+<span class="comment"># android/app/build/outputs/bundle/release/app-release.aab</span>
+<span class="comment"># android/app/build/outputs/apk/release/app-release.apk</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>✅ Checklist Finale</h2>
+
+            <h3>Avant le Développement</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>✓ Choisir entre React Native CLI ou Expo</li>
+                <li>✓ Configurer l'environnement de développement</li>
+                <li>✓ Installer les outils nécessaires (Node, Watchman, Xcode, Android Studio)</li>
+                <li>✓ Définir l'architecture du projet</li>
+            </ul>
+
+            <h3>Pendant le Développement</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>✓ Utiliser TypeScript pour la sécurité des types</li>
+                <li>✓ Implémenter la navigation dès le début</li>
+                <li>✓ Configurer ESLint et Prettier</li>
+                <li>✓ Écrire des tests unitaires</li>
+                <li>✓ Optimiser les performances (memo, useMemo, useCallback)</li>
+                <li>✓ Gérer les erreurs correctement</li>
+                <li>✓ Implémenter le chargement et les états vides</li>
+            </ul>
+
+            <h3>Avant le Déploiement</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>✓ Tester sur des appareils réels iOS et Android</li>
+                <li>✓ Vérifier les performances (60 FPS)</li>
+                <li>✓ Optimiser les images et assets</li>
+                <li>✓ Configurer les icônes et splash screens</li>
+                <li>✓ Tester la gestion des permissions</li>
+                <li>✓ Vérifier la sécurité (pas de données sensibles exposées)</li>
+                <li>✓ Préparer les screenshots et descriptions pour les stores</li>
+                <li>✓ Configurer les analytics et crash reporting</li>
+            </ul>
+        </div>
+
+        <div class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 15px; text-align: center;">
+            <h2 style="color: white; border: none; margin-bottom: 20px;">🎉 Félicitations !</h2>
+            <p style="font-size: 18px; line-height: 1.8;">
+                Vous avez maintenant une base solide pour développer des applications React Native professionnelles. 
+                Cette bible couvre les concepts essentiels, mais n'oubliez pas que la pratique est la clé du succès.
+            </p>
+            <p style="font-size: 16px; margin-top: 20px; opacity: 0.9;">
+                Continuez à apprendre, à expérimenter et à créer des applications incroyables !
+            </p>
+            <p style="font-size: 24px; margin-top: 20px;">
+                Happy Coding! 🚀📱
+            </p>
+        </div>
+
+        <div style="text-align: center; padding: 30px; color: #999; border-top: 2px solid #eee; margin-top: 40px;">
+            <p>© 2024 - Bible React Native - Guide Complet</p>
+            <p style="margin-top: 10px;">Version 1.0 | Pour React Native 0.72+</p>
+        </div>
+    </div>
+
+    <div class="section" id="debug">
+        <h2>15. Debug & DevTools</h2>
+        <div class="definition">
+            Utilisez Flipper, React DevTools et le menu développeur pour profiler et déboguer.
+        </div>
+        <div class="example">
+            <div class="example-header">React DevTools</div>
+            <div class="example-content">
+                <div class="code-block">
+<span class="comment">// Afficher les timings de rendu</span>
+<span class="keyword">import</span> React, { memo, useMemo } <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">const</span> <span class="function">Row</span> = memo(({ item }) => {
+  <span class="keyword">const</span> expensive = useMemo(() => item.value * <span class="string">2</span>, [item.value]);
+  <span class="keyword">return</span> &lt;Text&gt;{expensive}&lt;/Text&gt;;
+});
+                </div>
+            </div>
+        </div>
+        <div class="note"><strong>Astuce</strong>: Activez Hermes, utilisez le profiler Flipper, et surveillez les re-renders inutiles.</div>
+    </div>
+
+    <div class="section" id="styling-theme">
+        <h2>16. Styling & Thème</h2>
+        <div class="code-block">
+<span class="keyword">import</span> React, { createContext, useContext, useState } <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { View, Text, StyleSheet } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> ThemeCtx = createContext({ isDark: <span class="keyword">false</span> });
+
+<span class="keyword">const</span> <span class="function">ThemeProvider</span> = ({ children }) => {
+  <span class="keyword">const</span> [isDark, setIsDark] = useState(<span class="keyword">false</span>);
+  <span class="keyword">const</span> theme = { bg: isDark ? <span class="string">'#000'</span> : <span class="string">'#fff'</span>, fg: isDark ? <span class="string">'#fff'</span> : <span class="string">'#000'</span>, toggle: () => setIsDark(v => !v) };
+  <span class="keyword">return</span> &lt;ThemeCtx.Provider value={theme}&gt;{children}&lt;/ThemeCtx.Provider&gt;;
+};
+
+<span class="keyword">const</span> <span class="function">ThemedView</span> = () => {
+  <span class="keyword">const</span> t = useContext(ThemeCtx);
+  <span class="keyword">return</span> &lt;View style={[styles.box, { backgroundColor: t.bg }]}&gt;&lt;Text style={{ color: t.fg }}&gt;Hello&lt;/Text&gt;&lt;/View&gt;;
+};
+
+<span class="keyword">const</span> styles = StyleSheet.create({ box: { padding: <span class="string">16</span>, borderRadius: <span class="string">8</span> } });
+        </div>
+        <div class="note">Préférez StyleSheet, limitez les styles inline dynamiques, partagez la palette via contexte.</div>
+    </div>
+
+    <div class="section" id="accessibilite">
+        <h2>17. Accessibilité</h2>
+        <div class="code-block">
+<span class="keyword">import</span> { View, Text, TouchableOpacity } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+<span class="keyword">const</span> <span class="function">A11yButton</span> = () => (
+  &lt;TouchableOpacity accessibilityLabel=<span class="string">"Valider la commande"</span> accessibilityRole=<span class="string">"button"</span>&gt;
+    &lt;Text&gt;Valider&lt;/Text&gt;
+  &lt;/TouchableOpacity&gt;
+);
+        </div>
+        <div class="note">Renseignez <code>accessibilityLabel</code>, rôles, focus, tailles tactiles ≥ 44dp.</div>
+    </div>
+
+    <div class="section" id="animations">
+        <h2>18. Animations</h2>
+        <div class="code-block">
+<span class="keyword">import</span> { useRef, useEffect } <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { Animated, Easing, View } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> <span class="function">FadeIn</span> = () => {
+  <span class="keyword">const</span> op = useRef(<span class="keyword">new</span> Animated.Value(<span class="string">0</span>)).current;
+  useEffect(() => {
+    Animated.timing(op, { toValue: <span class="string">1</span>, duration: <span class="string">400</span>, useNativeDriver: <span class="keyword">true</span>, easing: Easing.out(Easing.quad) }).start();
+  }, [op]);
+  <span class="keyword">return</span> &lt;Animated.View style={{ opacity: op }} /&gt;;
+};
+        </div>
+        <div class="note">Pour des animations avancées et gestures fluides, voir <code>react-native-reanimated</code> + <code>react-native-gesture-handler</code>.</div>
+    </div>
+
+    <div class="section" id="native-modules">
+        <h2>19. Modules natifs & Permissions</h2>
+        <div class="definition">Accédez aux APIs natives (Camera, Location). Vérifiez et demandez les permissions.</div>
+        <div class="code-block">
+<span class="keyword">import</span> { request, PERMISSIONS, RESULTS } <span class="keyword">from</span> <span class="string">'react-native-permissions'</span>;
+<span class="keyword">async</span> <span class="keyword">function</span> askCamera() {
+  <span class="keyword">const</span> r = <span class="keyword">await</span> request(PERMISSIONS.ANDROID.CAMERA);
+  <span class="keyword">if</span> (r !== RESULTS.GRANTED) { /* gérer le refus */ }
+}
+        </div>
+    </div>
+
+    <div class="section" id="nav-patterns">
+        <h2>20. Patterns de Navigation</h2>
+        <div class="code-block">
+<span class="keyword">import</span> { NavigationContainer } <span class="keyword">from</span> <span class="string">'@react-navigation/native'</span>;
+<span class="keyword">import</span> { createStackNavigator } <span class="keyword">from</span> <span class="string">'@react-navigation/stack'</span>;
+
+<span class="keyword">const</span> Stack = createStackNavigator();
+<span class="keyword">function</span> App() {
+  <span class="keyword">return</span> (
+    &lt;NavigationContainer&gt;
+      &lt;Stack.Navigator screenOptions={{ headerShown: <span class="keyword">false</span> }}&gt;
+        &lt;Stack.Screen name=<span class="string">"Home"</span> component={Home} /&gt;
+        &lt;Stack.Screen name=<span class="string">"Details"</span> component={Details} /&gt;
+      &lt;/Stack.Navigator&gt;
+    &lt;/NavigationContainer&gt;
+  );
+}
+        </div>
+        <div class="note">Deep linking, nested navigators, state de navigation global, patterns d'auth (stack public/privé).</div>
+    </div>
+
+    <div class="section" id="perf-advanced-rn">
+        <h2>21. Performance avancée</h2>
+        <div class="code-block">
+<span class="comment">// Eviter les re-renders: memo, useCallback/useMemo, keyExtractor stable</span>
+<span class="keyword">import</span> React, { memo, useCallback } <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { FlatList, Text, TouchableOpacity } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">const</span> Item = memo(({ item, onPress }) => (
+  &lt;TouchableOpacity onPress={() => onPress(item.id)}&gt;
+    &lt;Text&gt;{item.title}&lt;/Text&gt;
+  &lt;/TouchableOpacity&gt;
+));
+
+<span class="keyword">function</span> List({ data }) {
+  <span class="keyword">const</span> onPress = useCallback((id) => {}, []);
+  <span class="keyword">return</span> (
+    &lt;FlatList
+      data={data}
+      renderItem={({ item }) => &lt;Item item={item} onPress={onPress} /&gt;}
+      keyExtractor={(it) => String(it.id)}
+      removeClippedSubviews
+      windowSize={<span class="string">5</span>}
+      initialNumToRender={<span class="string">10</span>}
+    /&gt;
+  );
+}
+        </div>
+        <div class="note">Activez Hermes, utilisez <code>useWindowDimensions</code>, optimisez les images, évitez les layouts profonds.</div>
+    </div>
+
+    <div class="section" id="testing-advanced">
+        <h2>22. Tests avancés</h2>
+        <div class="code-block">
+<span class="keyword">import</span> { render, fireEvent, waitFor } <span class="keyword">from</span> <span class="string">'@testing-library/react-native'</span>;
+<span class="keyword">import</span> App <span class="keyword">from</span> <span class="string">'../App'</span>;
+
+<span class="function">it</span>(<span class="string">'handles async state'</span>, <span class="keyword">async</span> () => {
+  <span class="keyword">const</span> { getByText } = render(&lt;App /&gt;);
+  fireEvent.press(getByText(<span class="string">'Charger'</span>));
+  <span class="keyword">await</span> waitFor(() => getByText(<span class="string">'OK'</span>));
+});
+        </div>
+        <div class="note">Mock réseau (msw), tests d'accessibilité, coverage, snapshots ciblés.</div>
+    </div>
+
+    <script>
+        // Smooth scroll pour les liens d'ancrage
+        var anchors = document.querySelectorAll('a[href^="#"]');
+        for (var i = 0; i < anchors.length; i++) {
+            anchors[i].addEventListener('click', function (e) {
+                e.preventDefault();
+                var target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        }
+
+        // Bouton pour imprimer/sauvegarder en PDF
+        window.onload = function() {
+            var printButton = document.createElement('button');
+            printButton.innerHTML = '📄 Sauvegarder en PDF';
+            printButton.style.position = 'fixed';
+            printButton.style.bottom = '30px';
+            printButton.style.right = '30px';
+            printButton.style.background = '#61dafb';
+            printButton.style.color = 'white';
+            printButton.style.border = 'none';
+            printButton.style.padding = '15px 25px';
+            printButton.style.borderRadius = '50px';
+            printButton.style.fontSize = '16px';
+            printButton.style.fontWeight = 'bold';
+            printButton.style.cursor = 'pointer';
+            printButton.style.boxShadow = '0 4px 15px rgba(0,0,0,0.2)';
+            printButton.style.zIndex = '1000';
+            printButton.style.transition = 'transform 0.2s';
+            
+            printButton.onmouseover = function() {
+                this.style.transform = 'scale(1.05)';
+            };
+            
+            printButton.onmouseout = function() {
+                this.style.transform = 'scale(1)';
+            };
+            
+            printButton.onclick = function() {
+                window.print();
+            };
+            
+            document.body.appendChild(printButton);
+        };
+    </script>
+</body>
+</html>

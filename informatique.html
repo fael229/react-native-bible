@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bible des Bases en Informatique</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; padding: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .header { text-align: center; border-bottom: 4px solid #00bcd4; padding-bottom: 30px; margin-bottom: 40px; }
+    .header h1 { font-size: 48px; color: #0f172a; margin-bottom: 10px; }
+    .header .subtitle { font-size: 20px; color: #666; }
+    .nav { display: flex; justify-content: center; gap: 16px; margin-top: 12px; }
+    .nav a { color: #0ea5b7; text-decoration: none; font-weight: 600; }
+    .nav a:hover { text-decoration: underline; }
+    .toc { background: #f9f9f9; padding: 30px; margin-bottom: 40px; border-left: 4px solid #00bcd4; }
+    .toc h2 { margin-bottom: 20px; color: #0f172a; }
+    .toc ul { list-style: none; }
+    .toc li { padding: 8px 0; }
+    .toc a { color: #0ea5b7; text-decoration: none; font-size: 18px; }
+    .toc a:hover { text-decoration: underline; }
+    .section { margin-bottom: 50px; page-break-inside: avoid; }
+    .section h2 { font-size: 32px; color: #0f172a; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #00bcd4; }
+    .section h3 { font-size: 22px; color: #0ea5b7; margin: 25px 0 15px; }
+    .section h4 { font-size: 18px; color: #555; margin: 20px 0 10px; }
+    .definition { background: #e6f9fc; padding: 20px; border-left: 4px solid #00bcd4; margin: 20px 0; }
+    .note { background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 20px 0; }
+    .warning { background: #f8d7da; padding: 15px; border-left: 4px solid #dc3545; margin: 20px 0; }
+    .code-block { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 20px 0; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+    .code-block .cmd { color: #9cdcfe; }
+    .code-block .comment { color: #6a9955; font-style: italic; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    table th { background: #00bcd4; color: #fff; padding: 12px; text-align: left; }
+    table td { padding: 12px; border: 1px solid #ddd; }
+    table tr:nth-child(even) { background: #f9f9f9; }
+    .example { margin: 30px 0; border: 2px solid #00bcd4; border-radius: 8px; overflow: hidden; }
+    .example-header { background: #00bcd4; color: #fff; padding: 15px; font-weight: bold; }
+    .example-content { padding: 20px; }
+    @media print { body { background: #fff; padding: 0; } .container { box-shadow: none; padding: 20px; } .section { page-break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>💻 Bases en Informatique</h1>
+      <p class="subtitle">Guide fondamental pour débuter et comprendre les concepts clés</p>
+      <p style="margin-top: 10px; color: #999;">Version 2024</p>
+      <div class="nav">
+        <a href="informatique.html">Informatique</a>
+        <a href="javascript.html">JavaScript</a>
+        <a href="react_native.html">React Native</a>
+      </div>
+    </div>
+
+    <div class="toc">
+      <h2>📑 Table des Matières</h2>
+      <ul>
+        <li><a href="#intro">1. Introduction</a></li>
+        <li><a href="#infos">2. Représentation de l'information (binaire)</a></li>
+        <li><a href="#hardware">3. Matériel (CPU, RAM, Stockage)</a></li>
+        <li><a href="#os">4. Systèmes d'exploitation</a></li>
+        <li><a href="#network">5. Réseaux (OSI/TCP-IP, HTTP, DNS)</a></li>
+        <li><a href="#algo">6. Algorithmes & Complexité</a></li>
+        <li><a href="#ds">7. Structures de données</a></li>
+        <li><a href="#prog">8. Bases de la programmation</a></li>
+        <li><a href="#cli">9. Ligne de commande</a></li>
+        <li><a href="#git">10. Git & Contrôle de version</a></li>
+        <li><a href="#db">11. Bases de données (SQL/NoSQL)</a></li>
+        <li><a href="#security">12. Sécurité</a></li>
+        <li><a href="#cloud">13. Virtualisation & Cloud</a></li>
+        <li><a href="#debug">14. Débogage & Troubleshooting</a></li>
+        <li><a href="#roadmap">15. Roadmap & Ressources</a></li>
+      </ul>
+    </div>
+
+    <div class="section" id="intro">
+      <h2>1. Introduction</h2>
+      <div class="definition">
+        L'informatique étudie le traitement automatique de l'information par des systèmes matériels et logiciels. Ce guide couvre les bases nécessaires pour se repérer et progresser efficacement.
+      </div>
+    </div>
+
+    <div class="section" id="infos">
+      <h2>2. Représentation de l'information (binaire)</h2>
+      <h3>Binaire, Hexadécimal, Encodage</h3>
+      <table>
+        <thead><tr><th>Concept</th><th>Exemples</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Bits & Octets</td><td>1 octet = 8 bits</td><td>Puissances de 2</td></tr>
+          <tr><td>Hexadécimal</td><td>0xFF = 255</td><td>Lecture compacte</td></tr>
+          <tr><td>Encodage texte</td><td>UTF-8</td><td>Unicode multi-octets</td></tr>
+        </tbody>
+      </table>
+      <div class="code-block">
+<span class="comment"># Ex: conversions simples (pseudo)</span>
+1010₂ = 10₁₀
+0x1A = 26
+      </div>
+      <div class="note">Comprendre binaire/hex est fondamental pour le réseau, les fichiers et la mémoire.</div>
+    </div>
+
+    <div class="section" id="hardware">
+      <h2>3. Matériel (CPU, RAM, Stockage)</h2>
+      <ul style="margin-left:20px;">
+        <li><strong>CPU</strong>: exécute les instructions (ALU, registres, cache).</li>
+        <li><strong>RAM</strong>: mémoire volatile (rapide, temporaire).</li>
+        <li><strong>Stockage</strong>: HDD/SSD (persistant), IOPS & latence.</li>
+        <li><strong>Périphériques</strong>: entrée/sortie (clavier, écran, réseau).</li>
+      </ul>
+    </div>
+
+    <div class="section" id="os">
+      <h2>4. Systèmes d'exploitation</h2>
+      <h3>Concepts clés</h3>
+      <ul style="margin-left:20px;">
+        <li>Processus & Threads, planification CPU.</li>
+        <li>Gestion mémoire (heap/stack), pagination.</li>
+        <li>Fichiers & Permissions.</li>
+        <li>APIs système (sockets, timers, IO).</li>
+      </ul>
+      <div class="code-block">
+<span class="comment"># Windows (PowerShell)</span>
+<span class="cmd">Get-Process | Sort-Object CPU -Descending | Select-Object -First 5</span>
+
+<span class="comment"># Linux</span>
+<span class="cmd">top</span>
+      </div>
+    </div>
+
+    <div class="section" id="network">
+      <h2>5. Réseaux (OSI/TCP-IP, HTTP, DNS)</h2>
+      <h3>Modèles</h3>
+      <table>
+        <thead><tr><th>Couche</th><th>Exemples</th></tr></thead>
+        <tbody>
+          <tr><td>Application</td><td>HTTP, DNS</td></tr>
+          <tr><td>Transport</td><td>TCP, UDP</td></tr>
+          <tr><td>Réseau</td><td>IP</td></tr>
+          <tr><td>Liaison</td><td>Ethernet, Wi‑Fi</td></tr>
+        </tbody>
+      </table>
+      <div class="code-block">
+<span class="comment"># Outils utiles</span>
+<span class="cmd">ping example.com</span>
+<span class="cmd">nslookup example.com</span>
+<span class="cmd">tracert example.com</span>
+      </div>
+    </div>
+
+    <div class="section" id="algo">
+      <h2>6. Algorithmes & Complexité</h2>
+      <div class="definition">La complexité mesure le coût en temps et en mémoire. Notation O(.)</div>
+      <table>
+        <thead><tr><th>Algorithme</th><th>Complexité</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Recherche linéaire</td><td>O(n)</td><td>Simple, séquentiel</td></tr>
+          <tr><td>Recherche binaire</td><td>O(log n)</td><td>Sur données triées</td></tr>
+          <tr><td>Tri rapide</td><td>O(n log n)</td><td>Moyenne</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section" id="ds">
+      <h2>7. Structures de données</h2>
+      <ul style="margin-left:20px;">
+        <li>Tableau, Liste chaînée</li>
+        <li>Pile (LIFO), File (FIFO)</li>
+        <li>Table de hachage (dictionnaire)</li>
+        <li>Arbres (BST), Graphes</li>
+      </ul>
+    </div>
+
+    <div class="section" id="prog">
+      <h2>8. Bases de la programmation</h2>
+      <ul style="margin-left:20px;">
+        <li>Variables, types, expressions</li>
+        <li>Contrôles de flux (if/else, boucles)</li>
+        <li>Fonctions & modularité</li>
+        <li>Paradigmes: impératif, OO, fonctionnel</li>
+      </ul>
+      <div class="code-block">
+<span class="comment">// Exemple générique (JS)</span>
+function somme(a, b) { return a + b; }
+for (let i = 0; i < 3; i++) { console.log(i); }
+      </div>
+    </div>
+
+    <div class="section" id="cli">
+      <h2>9. Ligne de commande</h2>
+      <div class="code-block">
+<span class="comment"># Windows PowerShell</span>
+<span class="cmd">ls</span> <span class="comment"># lister</span>
+<span class="cmd">cd dossier</span>
+<span class="cmd">cat fichier.txt</span>
+
+<span class="comment"># Linux/macOS</span>
+<span class="cmd">ls -la</span>
+<span class="cmd">pwd</span>
+<span class="cmd">grep -R "mot" .</span>
+      </div>
+      <div class="note">La maîtrise de la CLI accélère drastiquement la productivité.</div>
+    </div>
+
+    <div class="section" id="git">
+      <h2>10. Git & Contrôle de version</h2>
+      <div class="code-block">
+<span class="cmd">git init</span>
+<span class="cmd">git add .</span>
+<span class="cmd">git commit -m "Initial commit"</span>
+<span class="cmd">git log --oneline --graph --decorate -n 5</span>
+      </div>
+      <div class="note">Workflow: branches feature → PR → code review → merge.</div>
+    </div>
+
+    <div class="section" id="db">
+      <h2>11. Bases de données (SQL/NoSQL)</h2>
+      <table>
+        <thead><tr><th>Type</th><th>Exemples</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td>Relationnel</td><td>PostgreSQL, MySQL</td><td>SQL, schéma fort</td></tr>
+          <tr><td>Document</td><td>MongoDB</td><td>JSON, flexible</td></tr>
+          <tr><td>Clé-Valeur</td><td>Redis</td><td>Cache, sessions</td></tr>
+        </tbody>
+      </table>
+      <div class="code-block">
+<span class="comment">-- SQL</span>
+CREATE TABLE users(id SERIAL PRIMARY KEY, name TEXT);
+INSERT INTO users(name) VALUES('Ada');
+SELECT * FROM users;
+      </div>
+    </div>
+
+    <div class="section" id="security">
+      <h2>12. Sécurité</h2>
+      <ul style="margin-left:20px;">
+        <li>Principe du moindre privilège</li>
+        <li>Mises à jour & correctifs</li>
+        <li>Gestion des secrets (variables d'env)</li>
+        <li>Chiffrement en transit (TLS) et au repos</li>
+      </ul>
+    </div>
+
+    <div class="section" id="cloud">
+      <h2>13. Virtualisation & Cloud</h2>
+      <ul style="margin-left:20px;">
+        <li>VM vs Conteneurs (Docker)</li>
+        <li>Services Cloud (IaaS/PaaS/SaaS)</li>
+        <li>CI/CD et Infrastructure as Code (idées)</li>
+      </ul>
+      <div class="code-block">
+<span class="comment"># Docker (exemple)</span>
+<span class="cmd">docker run --rm -p 8080:80 nginx</span>
+      </div>
+    </div>
+
+    <div class="section" id="debug">
+      <h2>14. Débogage & Troubleshooting</h2>
+      <ul style="margin-left:20px;">
+        <li>Logs & niveaux (info/warn/error)</li>
+        <li>Isolation du problème (binaire: marche/ne marche pas)</li>
+        <li>Hypothèses mesurables et reproductibles</li>
+      </ul>
+      <div class="code-block">
+<span class="comment"># Réseau</span>
+<span class="cmd">curl -v https://example.com</span>
+<span class="comment"># Process</span>
+<span class="cmd">ps aux | grep node</span>
+      </div>
+    </div>
+
+    <div class="section" id="roadmap">
+      <h2>15. Roadmap & Ressources</h2>
+      <ul style="margin-left:20px;">
+        <li>Pratique régulière (projets simples → plus complexes)</li>
+        <li>Cours de programmation (ex: JavaScript), puis structures de données/algos</li>
+        <li>Notions réseaux & OS, Git avancé, SQL</li>
+        <li>Choisir une spécialité (web, mobile, data, devops)</li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>
